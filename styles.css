@@ -144,7 +144,7 @@ img { max-width: 100%; display: block; }
     right: 0;
     z-index: 100;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding: var(--space-md) var(--space-lg);
     transition: background 0.5s var(--ease-smooth), padding 0.4s var(--ease-smooth);
@@ -162,35 +162,6 @@ img { max-width: 100%; display: block; }
     background: rgba(10, 15, 13, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-}
-
-.nav-logo {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--text-secondary);
-    transition:
-        opacity 200ms var(--ease-snap),
-        color 200ms var(--ease-snap),
-        transform 140ms var(--ease-press);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .nav-logo:hover { color: var(--text-primary); opacity: 0.85; }
-}
-
-.nav-logo:active {
-    transform: scale(0.97);
-}
-
-.nav-logo-img {
-    display: block;
-    height: 40px;
-    width: auto;
-    border-radius: 3px;
 }
 
 .nav-links {
@@ -2305,7 +2276,7 @@ img { max-width: 100%; display: block; }
         line-height: 1.6;
     }
 
-    /* Masthead — logo + project wordmark at the very top of the PDF */
+    /* Masthead — project wordmark at the very top of the PDF */
     .print-masthead {
         display: flex !important;
         align-items: center;
@@ -2315,14 +2286,6 @@ img { max-width: 100%; display: block; }
         border-bottom: 0.5pt solid #8a7348;
         font-family: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
         color: #5a4a30;
-    }
-
-    .print-masthead-logo {
-        height: 1.6cm;
-        width: auto;
-        display: block;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
     }
 
     .print-masthead-project {
@@ -2549,8 +2512,6 @@ img { max-width: 100%; display: block; }
     font-weight: 300;
     letter-spacing: -0.01em;
 }
-
-/* Nav logo — image-based wordmark; text styles kept as fallback */
 
 /* --- Section titles — thinner, taller --- */
 .section-title {
@@ -2862,7 +2823,7 @@ img { max-width: 100%; display: block; }
     transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 860px) {
     .nav-toggle {
         display: flex;
     }

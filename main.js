@@ -694,34 +694,6 @@
 
 
     /* ============================================================
-       8b. NAV LOGO — Klick auf Homepage scrollt nach oben
-       Wenn man bereits auf index.html ist und das Logo klickt,
-       sanft zur Top scrollen + Hash entfernen, statt der Browser-
-       Default 'no-op'.
-       ============================================================ */
-    function initNavLogoToTop() {
-        const navLogos = document.querySelectorAll('.nav-logo');
-        if (!navLogos.length) return;
-
-        function isOnHome() {
-            const p = location.pathname;
-            return p === '/' || p === '' || p.endsWith('/index.html');
-        }
-
-        navLogos.forEach(logo => {
-            logo.addEventListener('click', (e) => {
-                if (!isOnHome()) return;
-                e.preventDefault();
-                if (location.hash) {
-                    history.replaceState(null, '', location.pathname + location.search);
-                }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        });
-    }
-
-
-    /* ============================================================
        9. MOBILE NAV TOGGLE
        Hamburger menu for small screens.
        ============================================================ */
@@ -1288,7 +1260,6 @@
         initSmoothAnchors();
         initImageLoading();
         initNavToggle();
-        initNavLogoToTop();
         initScrollMarquee();
         initParticleFields();
         initCardSpotlight();
