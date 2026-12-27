@@ -486,15 +486,6 @@ img { max-width: 100%; display: block; }
     animation: fadeUp 1.4s var(--ease-out) 0.75s forwards;
 }
 
-.hero-line {
-    width: 48px;
-    height: 1px;
-    background: var(--accent);
-    margin: 0 auto;
-    opacity: 0;
-    animation: fadeUp 1s var(--ease-out) 1s forwards;
-}
-
 .hero-scroll-hint {
     position: absolute;
     bottom: var(--space-lg);
@@ -3139,7 +3130,6 @@ img { max-width: 100%; display: block; }
     .hero-overline,
     .hero-title,
     .hero-subtitle,
-    .hero-line,
     .hero-scroll-hint,
     .essay-hero-content,
     .projekt-title {
