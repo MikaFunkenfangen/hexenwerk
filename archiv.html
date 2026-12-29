@@ -6,12 +6,14 @@
     <title>Archiv – Hexenwerk</title>
     <meta name="description" content="Alle Titelgeschichten von Hexenwerk auf einen Blick.">
 
-    <link rel="stylesheet" href="assets/fonts/google/fonts.css?v=20261229b">
-    <link rel="stylesheet" href="gestaltung.css?v=20261229b">
-    <link rel="stylesheet" href="tafeln.css?v=20261229b">
+    <link rel="preload" href="assets/fonts/hermis-soul/Hermissoul-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fonts/google/eb-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/google/fonts.css?v=20261229f">
+    <link rel="stylesheet" href="gestaltung.css?v=20261229f">
+    <link rel="stylesheet" href="tafeln.css?v=20261229f">
 </head>
 <body class="archiv">
-<div class="welt" aria-hidden="true"><picture><source type="image/avif" srcset="assets/images/renaissance/felsen.avif"><img class="berge" src="assets/images/renaissance/felsen.jpg" alt="" width="1920" height="1166" loading="lazy"></picture><div class="dunst"></div></div>
+<div class="welt" aria-hidden="true"><picture><source type="image/avif" srcset="assets/images/renaissance/felsen-klein.avif 1280w, assets/images/renaissance/felsen.avif 1920w" sizes="(max-width:860px) 90vh, 150vw"><img class="berge" fetchpriority="low" src="assets/images/renaissance/felsen.jpg" alt="" width="1600" height="970" loading="lazy"></picture><div class="dunst"></div></div>
 <header class="leiste"><a class="zurueck" href="index.html#zum-archiv">← Zurück zur Startseite</a><a class="brand" href="index.html">Hexenwerk</a></header>
 <main class="arch"><h1>Archiv</h1><p class="unter">Alle Titelgeschichten auf einen Blick</p>
 <ol>
@@ -22,5 +24,6 @@
 </ol>
 <a class="zurueck" href="index.html#zum-archiv">← Zurück zur Startseite</a></main>
 
-<script src="assets/js/tafeln.js?v=20261229b"></script>
+<script src="assets/js/leistung.js?v=20261229f"></script>
+<script src="assets/js/tafeln.js?v=20261229f"></script>
 </body></html>

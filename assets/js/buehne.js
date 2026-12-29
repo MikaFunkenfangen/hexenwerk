@@ -9,34 +9,43 @@ const chaps=[...document.querySelectorAll('.chap')],links=[...document.querySele
 const buehnen=[...document.querySelectorAll('.track')].map((t,i)=>({t,b:t.querySelector('.plate'),p:0,q:i?0:0,erste:!i}));
 const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let mx=0,my=0,zx=0,zy=0,laeuft=false,letzt=0,start=0;
-function ziel(o,h,jetzt){const r=o.t.getBoundingClientRect();o.nah=r.top<h*1.1&&r.bottom>-h*.1;
- const vor=o.erste?0:h,weg=Math.max(1,r.height-h-vor);
- return{p:klemm((-r.top-vor)/weg),q:o.erste?klemm((jetzt-start)/1700):klemm((-r.top-h*.18)/(h*.74))}}
-function bild(jetzt){if(!start)start=jetzt;const h=innerHeight,dt=Math.min(64,jetzt-letzt||16);letzt=jetzt;const f=1-Math.exp(-dt/110);let offen=false,cur='';
- for(const c of chaps)if(c.getBoundingClientRect().top<(still?h*.5:-h*.5))cur='#'+c.id;
+// Alle Lagen im Dokument, einmal vermessen; beim Scrollen wird nur noch gerechnet
+const hoehe=e=>e.getBoundingClientRect().top+scrollY;let M=null;
+function vermessen(){const id=s=>hoehe(document.querySelector(s));
+ for(const o of buehnen){o.o=hoehe(o.t);o.h=o.t.offsetHeight}
+ M={kap:chaps.map(hoehe),kar:karten.map(k=>[hoehe(k.parentElement.parentElement)+k.parentElement.offsetTop-k.parentElement.parentElement.offsetTop,k.parentElement.offsetHeight]),t:id('#titelgeschichten'),z:id('#zwischentoene'),k:id('#kern')};weck()}
+// schreibt nur, was sich geändert hat
+const setz=(o,n,w)=>{const s=o._s||(o._s={});if(s[n]!==w){s[n]=w;o.style.setProperty(n,w)}},an=(e,n,w)=>{if(e.classList.contains(n)!==w)e.classList.toggle(n,w)};
+function ziel(o,h,y,jetzt){const top=o.o-y;o.nah=top<h*1.1&&top+o.h>-h*.1;
+ const vor=o.erste?0:h,weg=Math.max(1,o.h-h-vor);
+ return{p:klemm((-top-vor)/weg),q:o.erste?klemm((jetzt-start)/1700):klemm((-top-h*.18)/(h*.74))}}
+function bild(jetzt){if(!start)start=jetzt;const h=innerHeight,y=scrollY,dt=Math.min(64,jetzt-letzt||16);letzt=jetzt;const f=1-Math.exp(-dt/110);let offen=false,cur='';
+ chaps.forEach((c,i)=>{if(M.kap[i]-y<(still?h*.5:-h*.5))cur='#'+c.id});
  for(const l of links){const on=l.hash===cur;if(l.classList.contains('on')!==on){l.classList.toggle('on',on);on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')}}
  zx+=(mx-zx)*f;window.zeiger=zx;zy+=(my-zy)*f;if(Math.abs(mx-zx)+Math.abs(my-zy)>.004)offen=true;
- for(const o of buehnen){const z=ziel(o,h,jetzt);
-  if(!o.nah){o.p=z.p;o.q=z.q;continue}
+ for(const o of buehnen){const z=ziel(o,h,y,jetzt);
+  if(!o.nah){o.p=z.p;o.q=z.q;an(o.b,'fern',true);continue}
   o.p+=(z.p-o.p)*f;o.q+=(z.q-o.q)*f;
   if(Math.abs(z.p-o.p)+Math.abs(z.q-o.q)>.0008||(o.erste&&z.q<1))offen=true;else{o.p=z.p;o.q=z.q}
-  if(o.q>.55)o.b.classList.add('seen');
-  const s=o.b.style;s.setProperty('--p',o.p.toFixed(4));s.setProperty('--q',o.q.toFixed(4));s.setProperty('--mx',zx.toFixed(3));s.setProperty('--my',zy.toFixed(3))}
- for(const k of karten){const r=k.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<h)k.style.setProperty('--k',klemm((h-r.top)/(h+r.height)).toFixed(4))}
- welt(h);
+  if(o.q>.55)an(o.b,'seen',true);
+  // noch nicht aufgeglüht oder schon ausgeblendet: gar nicht zeichnen
+  an(o.b,'fern',!o.erste&&o.q<.002||o.t.id!=='kern'&&o.p>.999);
+  setz(o.b,'--p',o.p.toFixed(4));setz(o.b,'--q',o.q.toFixed(4));setz(o.b,'--mx',zx.toFixed(3));setz(o.b,'--my',zy.toFixed(3))}
+ karten.forEach((k,i)=>{const[o,g]=M.kar[i],t=o-y;if(t+g>0&&t<h)setz(k,'--k',klemm((h-t)/(h+g)).toFixed(4))});
+ welt(h,y);
  if(offen)requestAnimationFrame(bild);else laeuft=false}
-// Hintergrundwelt: gemalte Kuppel, danach zwei Landschaften, am Ende wieder die Kuppel
-const W=document.querySelector('.welt').style,oben=s=>document.querySelector(s).getBoundingClientRect().top,sanft=x=>{x=klemm(x);return x*x*(3-2*x)};
-function welt(h){const v=still?0:h,t=oben('#titelgeschichten')+v,z=oben('#zwischentoene')+v,k=oben('#kern')+v,y=scrollY;
- const ende=1-sanft((h*1.55-k)/(h*.45)),b=sanft((-t-h*.6)/(h*.5))*ende,l=sanft((h*.1-z)/(h*.4))*ende;
- W.setProperty('--b',b.toFixed(3));W.setProperty('--l',l.toFixed(3));
- const hz=still?.3:(k<h*1.6?.35+klemm((h*1.6-k)/(h*3.5))*.5:klemm(y/Math.max(1,y+t+h)));raum(hz,zx,zy,b<.999&&l<.999);
- W.setProperty('--bx',klemm(-t/Math.max(1,z-t)).toFixed(4));
- W.setProperty('--lx',klemm(-z/Math.max(1,k-z)).toFixed(4))}
+// Hintergrundwelt: Raum, danach zwei Landschaften, am Ende wieder der Raum
+const W=document.querySelector('.welt'),berge=W.querySelector('.berge'),land=W.querySelector('.land'),saal=[W.querySelector('.raum'),W.querySelector('.raum-foto')],sanft=x=>{x=klemm(x);return x*x*(3-2*x)};
+function welt(h,y){const v=still?0:h,t=M.t-y+v,z=M.z-y+v,k=M.k-y+v;
+ const ende=1-sanft((h*1.55-k)/(h*.45)),b=sanft((-t-h*.6)/(h*.5))*ende,l=sanft((h*.1-z)/(h*.4))*ende,frei=b<.999&&l<.999;
+ setz(W,'--b',b.toFixed(3));setz(W,'--l',l.toFixed(3));an(berge,'aus',b<.002||l>.999);an(land,'aus',l<.002);for(const e of saal)an(e,'aus',!frei);
+ const hz=still?.3:(k<h*1.6?.35+klemm((h*1.6-k)/(h*3.5))*.5:klemm(y/Math.max(1,y+t+h)));if(frei)raum(hz,zx,zy,true);
+ setz(W,'--bx',klemm(-t/Math.max(1,z-t)).toFixed(4));
+ setz(W,'--lx',klemm(-z/Math.max(1,k-z)).toFixed(4))}
 function weck(){if(!laeuft){laeuft=true;letzt=performance.now();requestAnimationFrame(bild)}}
 if(still){document.querySelectorAll('.plate').forEach(b=>b.classList.add('seen'));buehnen.length=0;karten.length=0}
-addEventListener('scroll',weck,{passive:true});addEventListener('resize',weck);
+addEventListener('scroll',weck,{passive:true});
 if(fein&&!still)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;weck()},{passive:true});
-weck();
+leistung.vermessen(vermessen);
 document.querySelectorAll('.mob a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
 

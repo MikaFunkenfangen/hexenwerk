@@ -12,16 +12,18 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
 
-    <link rel="stylesheet" href="assets/fonts/google/fonts.css?v=20261229b">
-    <link rel="stylesheet" href="gestaltung.css?v=20261229b">
-    <link rel="stylesheet" href="seiten.css?v=20261229b">
+    <link rel="preload" href="assets/fonts/hermis-soul/Hermissoul-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fonts/google/eb-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/google/fonts.css?v=20261229f">
+    <link rel="stylesheet" href="gestaltung.css?v=20261229f">
+    <link rel="stylesheet" href="seiten.css?v=20261229f">
 </head>
 <body class="seite seite--ueber">
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<div class="welt" aria-hidden="true"><picture><source type="image/avif" srcset="assets/images/renaissance/felsen.avif"><img class="berge" src="assets/images/renaissance/felsen.jpg" alt="" width="1920" height="1166" decoding="async"></picture><div class="dunst"></div></div><canvas class="staub" aria-hidden="true"></canvas>
+<div class="welt" aria-hidden="true"><picture><source type="image/avif" srcset="assets/images/renaissance/felsen-klein.avif 1280w, assets/images/renaissance/felsen.avif 1920w" sizes="(max-width:860px) 90vh, 150vw"><img class="berge" fetchpriority="low" src="assets/images/renaissance/felsen.jpg" alt="" width="1600" height="970" decoding="async"></picture><div class="dunst"></div></div><canvas class="staub" aria-hidden="true"></canvas>
 <aside class="rail"><a class="brand" href="index.html">Hexenwerk</a><nav aria-label="Kapitel"><div class="toc"><a href="index.html#titelgeschichten"><b>Titelgeschichten</b><i></i><span>I</span></a><a href="index.html#zwischentoene"><b>Zwischentöne</b><i></i><span>II</span></a><a href="index.html#fundstuecke"><b>Fundstücke</b><i></i><span>III</span></a><a href="index.html#kern"><b>Im Kern</b><i></i><span>IV</span></a></div><div class="more"><a href="projekt.html">Projekt</a><a href="ueber.html" class="hier" aria-current="page">Über</a><a href="https://www.mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musikprojekt ↗</a></div></nav></aside>
 <details class="mob"><summary><span>Hexenwerk</span><em>Inhalt</em></summary><nav aria-label="Menü"><div class="toc"><a href="index.html#titelgeschichten"><b>Titelgeschichten</b><i></i><span>I</span></a><a href="index.html#zwischentoene"><b>Zwischentöne</b><i></i><span>II</span></a><a href="index.html#fundstuecke"><b>Fundstücke</b><i></i><span>III</span></a><a href="index.html#kern"><b>Im Kern</b><i></i><span>IV</span></a></div><div class="more"><a href="projekt.html">Projekt</a><a href="ueber.html" class="hier" aria-current="page">Über</a><a href="https://www.mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musikprojekt ↗</a></div></nav></details>
-<header class="kopf"><svg class="lines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g pathLength="1">
+<header class="kopf kopf--werk"><svg class="lines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g pathLength="1">
 <path pathLength="1" d="M0 0L1600 1000M1600 0L0 1000M800 0V1000M0 500H1600"/><path pathLength="1" d="M0 1000L800 0L1600 1000M0 0L800 1000L1600 0"/>
 <circle pathLength="1" cx="800" cy="500" r="309"/><circle pathLength="1" cx="800" cy="500" r="500"/><path pathLength="1" d="M494 0V1000M1106 0V1000M0 191H1600M0 809H1600"/></g></svg>
 <div class="kopf-text"><p class="over">Über</p><h1>Mika Maria Schöberl</h1><p class="lead">Publizistisch. Wissenschaftlich. Künstlerisch.</p></div><figure class="werk werk--foto"><picture><source type="image/avif" srcset="assets/images/brand/mika-portrait-klein.avif"><img src="assets/images/brand/mika-portrait-klein.jpg" alt="Porträt von Mika Maria Schöberl" width="1100" height="1956" decoding="async"></picture></figure>
@@ -105,7 +107,8 @@
     </article>
 </main>
 <footer class="foot"><p>&copy; 2026 – Alle Rechte vorbehalten</p><p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p></footer>
-<script src="assets/js/seite.js?v=20261229b"></script>
-<script src="assets/js/staub.js?v=20261229b"></script>
+<script src="assets/js/leistung.js?v=20261229f"></script>
+<script src="assets/js/seite.js?v=20261229f"></script>
+<script src="assets/js/staub.js?v=20261229f"></script>
 </body>
 </html>
