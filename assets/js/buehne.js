@@ -8,6 +8,14 @@ document.querySelectorAll('.rv').forEach(e=>seen.observe(e));
 const chaps=[...document.querySelectorAll('.chap')],links=[...document.querySelectorAll('.toc a')],karten=[...document.querySelectorAll('.essay-card-image')];
 const buehnen=[...document.querySelectorAll('.track')].map((t,i)=>({t,b:t.querySelector('.plate'),p:0,q:i?0:0,erste:!i}));
 const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+// Auftakt: erst wenn das Titelgemälde wirklich da ist, glüht es auf; der Raum dahinter bleibt bis dahin dunkel (Klasse auftakt)
+let auf=0;const held=buehnen[0].b,wurzel=document.documentElement,frei=()=>wurzel.classList.remove('auftakt'),
+ warte=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]),
+ da=b=>new Promise(r=>{const f=()=>b.decode?b.decode().then(r,r):r();if(b.complete)f();else{b.addEventListener('load',f,{once:true});b.addEventListener('error',r,{once:true})}});
+warte(Promise.all([...held.querySelectorAll('.grund,.fig')].map(da)),9000).then(()=>{if(still)return frei();auf=performance.now();weck();setTimeout(frei,1100)});
+warte(document.fonts&&document.fonts.load?document.fonts.load('40px Hermis').catch(()=>{}):Promise.resolve(),3000).then(()=>held.classList.add('seen'));
+// wer gleich weiter unten einsteigt oder schon scrollt, braucht den Hintergrund sofort
+const tiefer=()=>{if(scrollY>innerHeight*.6){frei();removeEventListener('scroll',tiefer)}};addEventListener('scroll',tiefer,{passive:true});tiefer();
 let mx=0,my=0,zx=0,zy=0,laeuft=false,letzt=0,start=0;
 // Alle Lagen im Dokument, einmal vermessen; beim Scrollen wird nur noch gerechnet
 const hoehe=e=>e.getBoundingClientRect().top+scrollY;let M=null;
@@ -18,7 +26,7 @@ function vermessen(){const id=s=>hoehe(document.querySelector(s));
 const setz=(o,n,w)=>{const s=o._s||(o._s={});if(s[n]!==w){s[n]=w;o.style.setProperty(n,w)}},an=(e,n,w)=>{if(e.classList.contains(n)!==w)e.classList.toggle(n,w)};
 function ziel(o,h,y,jetzt){const top=o.o-y;o.nah=top<h*1.1&&top+o.h>-h*.1;
  const vor=o.erste?0:h,weg=Math.max(1,o.h-h-vor);
- return{p:klemm((-top-vor)/weg),q:o.erste?klemm((jetzt-start)/1700):klemm((-top-h*.18)/(h*.74))}}
+ return{p:klemm((-top-vor)/weg),q:o.erste?(auf?klemm((jetzt-auf)/1300):0):klemm((-top-h*.18)/(h*.74))}}
 function bild(jetzt){if(!start)start=jetzt;const h=innerHeight,y=scrollY,dt=Math.min(64,jetzt-letzt||16);letzt=jetzt;const f=1-Math.exp(-dt/110);let offen=false,cur='';
  chaps.forEach((c,i)=>{if(M.kap[i]-y<(still?h*.5:-h*.5))cur='#'+c.id});
  for(const l of links){const on=l.hash===cur;if(l.classList.contains('on')!==on){l.classList.toggle('on',on);on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')}}

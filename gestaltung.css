@@ -300,3 +300,7 @@ picture{display:contents}picture>source{display:none}
 .plate--moderne .cap{text-shadow:0 0 10px #0d0a08,0 0 4px #0d0a08,0 0 2px #0d0a08}
 /* Tablet hochkant: Blätter oben, Loïe Fuller frei darunter */
 @media(min-width:600px) and (max-width:860px) and (orientation:portrait){.fuller{--w:122vw;bottom:9vh}.blatt--kirchner{width:33vw;left:6%;top:9%}.blatt--lautrec{width:23vw;right:7%;top:12%}}
+
+/* Auftakt der Startseite: dunkel beginnen, Gemälde zuerst, Raum danach (buehne.js) */
+.welt{transition:opacity 1.4s}.auftakt .welt{opacity:0}
+.auftakt:not(.js) .hero{--q:0}.auftakt:not(.js) .hero .plate-text,.auftakt:not(.js) .hero .cap,.auftakt:not(.js) .mob{visibility:hidden}
