@@ -51,12 +51,14 @@
 .ringe circle{vector-effect:non-scaling-stroke;stroke-width:1.500}
 .ringe .fein{stroke:var(--ivory);opacity:.35;stroke-width:1}
 .straenge .halt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:max(30px,min(5vw,90px));align-items:center}
-.straenge .zeile{font-size:max(26px,min(calc(var(--tw)*.034),52px));line-height:1.3}.straenge .gross{display:block;margin-bottom:.8em;font-size:max(25px,min(2.7vw,42px))}
+.straenge .zeile{position:relative;max-width:21em;padding:.5em 0 .55em;font:italic 400 max(23px,min(1.95vw,31px))/1.3 var(--serif)}
+.straenge .zeile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:0 0;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.straenge .gross{display:block;margin-bottom:.8em;font-size:max(23px,min(2vw,32px));line-height:1.35}
 @media(max-width:860px){.straenge .halt{grid-template-columns:minmax(0,1fr)}.ringe{width:min(58vw,30vh);order:-1}.wandel .vier{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){
  .js .lauf{height:calc(var(--svh)*380);padding-top:0;padding-bottom:0}
  .js .lauf .halt{position:-webkit-sticky;position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
  .js .lauf .zeile{opacity:.2;transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}.js .lauf .zeile.an{opacity:1}.js .lauf .zeile.jetzt{transform:translateX(.35em);color:#f0d59a}
+ .js .straenge.lauf{height:calc(var(--svh)*260)}.js .straenge .zeile{opacity:.35}.js .straenge .zeile.jetzt{transform:none}.js .straenge .zeile:not(.an)::after{transform:scaleX(0)}
  .js .wandel .halt{display:flex;flex-direction:column;justify-content:center}
  .js .wandel .text{position:relative;z-index:2;max-width:62%}
  .js .wandel .vier{display:block;margin:0;position:absolute;right:0;top:0;bottom:0;width:36%}
@@ -67,7 +69,7 @@
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){
  .js .wandel .halt{justify-content:flex-end;padding-bottom:7vh}.js .wandel .text{max-width:none}
  .js .wandel .vier{left:0;width:auto;bottom:auto;top:9vh;height:42vh}.js .wandel img{max-height:36vh}.js .wandel .gross{font-size:max(22px,min(6.2vw,34px));margin-bottom:.6em}.js .wandel .zeile{font-size:max(25px,min(8vw,52px))}
- .js .straenge .halt{align-content:center;gap:4vh}.js .straenge .zeile{font-size:max(23px,min(7vw,48px))}
+ .js .straenge .halt{align-content:center;gap:4vh}.js .straenge .zeile{font-size:max(21px,min(5.6vw,30px))}
 }
 /* Drei Formate */
 .formate{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(18px,min(2.4vw,40px));align-items:start;margin:max(44px,min(7vw,100px)) 0}
@@ -86,7 +88,7 @@
 .felder li{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px max(28px,min(4vw,70px));align-items:baseline;padding:max(26px,min(3.4vw,52px)) 0;font-size:22px;line-height:1.45}
 .felder li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--gold);transform-origin:0 0;transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
 .js .felder li:not(.seen)::before{transform:scaleX(0)}
-.felder strong{font:400 max(32px,min(calc(var(--tw)*.052),72px))/1.06 Hermis,serif;hyphens:manual}
+.felder strong{font:400 max(28px,min(calc(var(--tw)*.034),46px))/1.12 Hermis,serif;hyphens:manual}
 @media(max-width:860px){.felder li{grid-template-columns:minmax(0,1fr);font-size:20.5px}}
 /* Heller Bogen über die ganze Breite */
 .breit{position:relative;margin-left:var(--rail);margin-right:max(24px,min(9vw,150px));background:var(--paper);color:#1e1712;padding:max(60px,min(8vw,120px)) var(--pad)}
@@ -111,9 +113,13 @@
 @media(max-width:860px){.frage::after{background:linear-gradient(transparent 32%,rgba(13,10,8,.72) 58%,rgba(13,10,8,.72) 84%,transparent)}
  #plattform .gestalt{width:150vw;right:-34vw;top:-62vw}
  .paar{gap:56px}.paar .bogen{--hub:0px!important}.paar .tafelbild{--hub:-36px!important}}
-@media(max-width:860px) and (max-height:740px) and (prefers-reduced-motion:no-preference){.js .wandel .halt{padding-bottom:4vh}.js .wandel .vier{top:5vh;height:38vh}.js .wandel img{max-height:29vh}.js .wandel .gross{font-size:21px}.js .wandel .zeile{font-size:24px}.wandel figcaption{margin-top:7px;font-size:13.5px}.js .straenge .titel{margin-bottom:.2em}.js .straenge .gross{font-size:21px}.js .straenge .zeile{font-size:22px}.ringe{width:24vh}}
+@media(max-width:860px) and (max-height:740px) and (prefers-reduced-motion:no-preference){.js .wandel .halt{padding-bottom:4vh}.js .wandel .vier{top:5vh;height:38vh}.js .wandel img{max-height:29vh}.js .wandel .gross{font-size:21px}.js .wandel .zeile{font-size:24px}.wandel figcaption{margin-top:7px;font-size:13.5px}.js .straenge .titel{margin-bottom:.2em}.js .straenge .gross{font-size:21px}.js .straenge .zeile{font-size:20px;padding:.35em 0 .4em}.ringe{width:24vh}}
 /* Handy quer: Bühnen flacher, Bild rechts neben dem Text */
 @media(max-width:960px) and (max-height:500px) and (orientation:landscape){
  .szene{padding-right:110px}.frage{padding-top:90px}.gestalt,#plattform .gestalt{width:52vw;right:0;top:0}.kopf .schwebt{width:44vw;right:6vw}
  .js .wandel .halt{justify-content:center;padding:0}.js .wandel .text{max-width:62%}.js .wandel .vier{left:auto;right:0;top:0;bottom:0;height:auto;width:35%}.js .wandel img{max-height:66vh}.js .wandel .zeile{font-size:23px}
- .js .straenge .halt{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-content:stretch;gap:24px}.ringe{width:100%;order:0}.js .straenge .titel{font-size:32px}.js .straenge .gross{font-size:19px}.js .straenge .zeile{font-size:21px;line-height:1.2}}
+ .js .straenge .halt{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-content:stretch;gap:24px}.ringe{width:100%;order:0}.js .straenge .titel{font-size:32px}.js .straenge .gross{font-size:19px}.js .straenge .zeile{font-size:18px;line-height:1.2;padding:.25em 0 .3em}}
+/* Über: Foto neben dem Kontakttext */
+.gruss{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:max(30px,min(5vw,84px));align-items:center}
+.gruss figure{margin:0}.gruss img{display:block;width:100%;height:auto;box-shadow:0 24px 60px rgba(30,23,18,.35)}
+@media(max-width:620px){.gruss{grid-template-columns:minmax(0,1fr)}.gruss figure{order:-1}}
