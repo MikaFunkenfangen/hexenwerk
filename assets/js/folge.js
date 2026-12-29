@@ -1,7 +1,7 @@
 // Projekt und Über: Sätze leuchten beim Lesen auf, Bilder wechseln, Bögen schweben
 (()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,alle=s=>[...document.querySelectorAll(s)],klemm=x=>Math.min(1,Math.max(0,x));
  const seh=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seh.unobserve(e.target)}}),{rootMargin:'0px 0px -12%'});alle('.felder li').forEach(e=>seh.observe(e));
- const kapitel=alle('.folge [id]'),marken=alle('.rail .toc a');
+ const kapitel=alle('.folge [id]:not(path)'),marken=alle('.rail .toc a');
  // Wörter einzeln fassen, Auszeichnungen wie kursiv bleiben erhalten
  const teile=n=>{[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.data.split(/([ \n]+)/).forEach(w=>{if(!w)return;if(/^[ \n]+$/.test(w)){f.append(' ');return}const s=document.createElement('span');s.className='w';s.textContent=w;f.append(s)});k.replaceWith(f)}else if(k.nodeType===1)teile(k)})};
  const licht=still?[]:alle('.licht').map(e=>{teile(e);e.classList.add('wartet');return{e,w:[...e.querySelectorAll('.w')],n:-1}});

@@ -69,7 +69,8 @@ Die Grundfarben stehen ganz oben in `gestaltung.css`. Wer sie dort ändert, änd
 |---|---|
 | `#1e1712` | Schrift auf Papier |
 | `#f0d59a` | helles Gold für die gerade gelesene Zeile |
-| `#c3d2ea` und `#eab08a` | helles Lapisblau und Kupfer, nur in der Schauzeile der Startseite |
+| `#c3d2ea` und `#eab08a` | helles Lapisblau und Kupfer in der Schauzeile, Lapisblau auch als Fläche am Schluss der Startseite |
+| `#1f3566` und `#d9a441` | tiefes Blau und Ocker, nur für die Ringe am Schluss (der dritte ist Rost) |
 | `#14100c` und `#120e0b` | Siegel und Menüfläche |
 | `rgba(20,15,12,.84)` bis `.9` | durchscheinende dunkle Tafeln über der Landschaft |
 | `rgba(140,58,31,.4)` | feiner Rahmen in den Papierbögen |
@@ -188,6 +189,7 @@ Die Ecken sind gerade. Rund sind nur Siegel, Himmelsscheibe und Rundbilder.
 - **Kapitelbilder:** Himmel, Landschaft und Figuren bewegen sich verschieden schnell.
 - **Landschaften:** Sie ziehen langsam seitlich vorbei.
 - **Schauzeile:** Die vier Zeilen gleiten beim Scrollen gegeneinander, ein Lichtschein wandert durch die Buchstaben. Ab Sparstufe 1 steht das Licht still (`.schau` in `folge.css`).
+- **Schluss der Startseite:** Drei Ringe, einer je Format, finden beim Scrollen zusammen (Borromäische Ringe: keiner hält ohne die anderen). Nur hier ist die Fläche hell, als bewusster Stilbruch (`.schluss` in `folge.css`).
 - **Goldstaub:** Er schwebt über allem, am Computer rund 150 Körner, am Handy 55.
 - **Maus:** Raum und Bilder folgen am Computer leicht dem Zeiger.
 - **Tempo:** Die typische Bewegung startet schnell und läuft weich aus (`cubic-bezier(.16,1,.3,1)`), meist 0,5 bis 1,5 Sekunden.
