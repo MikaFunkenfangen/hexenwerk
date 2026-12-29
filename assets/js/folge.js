@@ -11,7 +11,9 @@
  const bild=t=>{const H=innerHeight;y+=(scrollY-y)*(1-Math.exp(-Math.min(64,t-alt||16)/100));alt=t;if(Math.abs(scrollY-y)<.5)y=scrollY;
   let c=-1;kap.forEach((k,i)=>{if(k-scrollY<H*.5)c=i});if(c!==cur){cur=c;marken.forEach((m,i)=>{m.classList.toggle('on',i===c);i===c?m.setAttribute('aria-current','true'):m.removeAttribute('aria-current')})}
   for(const o of treib){const a=o.o-y;if(a<H*1.2&&a+o.h>-H*.2)o.e.style.setProperty('--t',klemm((H-a)/(H+o.h)).toFixed(4))}
-  for(const o of licht){const n=Math.round(klemm((H*.86-(o.o-y))/(H*.42+o.h*.6))*o.w.length);if(n!==o.n){o.n=n;o.w.forEach((w,i)=>w.classList.toggle('an',i<n))}}
+  // am Seitenende ist früher Schluss mit Scrollen: die Zeile muss kurz davor ganz leuchten
+  const unten=document.documentElement.scrollHeight-H;
+  for(const o of licht){const von=o.o-H*.86,bis=Math.min(o.o+o.h*.6-H*.44,unten-H*.08),n=Math.round(klemm((y-von)/Math.max(1,bis-von))*o.w.length);if(n!==o.n){o.n=n;o.w.forEach((w,i)=>w.classList.toggle('an',i<n))}}
   for(const o of laeufe){const a=o.o-y;if(a>H*1.2||a+o.h<-H*.2)continue;// beginnt schon beim Hereinkommen und ist nach kurzem Halt fertig
    const p=klemm((H*.6-a)/(o.h-H+H*.4)),n=o.z.length,i=Math.min(n,Math.floor(p*(n+1)))-1;
    if(i!==o.i){o.i=i;o.z.forEach((z,j)=>{z.classList.toggle('an',j<=i);z.classList.toggle('jetzt',j===i)});const b=Math.max(0,i);o.f.forEach((f,j)=>{f.classList.toggle('an',j===b);f.classList.toggle('war',j<b)})}
