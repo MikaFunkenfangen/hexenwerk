@@ -14,101 +14,83 @@
 
     <link rel="preload" href="assets/fonts/hermis-soul/Hermissoul-Regular.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="assets/fonts/google/eb-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/fonts/google/fonts.css?v=20261229g">
-    <link rel="stylesheet" href="gestaltung.css?v=20261229g">
-    <link rel="stylesheet" href="seiten.css?v=20261229g">
+    <link rel="stylesheet" href="assets/fonts/google/fonts.css?v=20261229h">
+    <link rel="stylesheet" href="gestaltung.css?v=20261229h">
+    <link rel="stylesheet" href="seiten.css?v=20261229h">
+    <link rel="stylesheet" href="folge.css?v=20261229h">
+    <link rel="stylesheet" href="menue.css?v=20261229h">
 </head>
-<body class="seite seite--ueber">
+<body class="seite seite--ueber" style="--l:0">
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<div class="welt" aria-hidden="true"><picture><source type="image/avif" srcset="assets/images/renaissance/felsen-klein.avif 1280w, assets/images/renaissance/felsen.avif 1920w" sizes="(max-width:860px) 90vh, 150vw"><img class="berge" fetchpriority="low" src="assets/images/renaissance/felsen.jpg" alt="" width="1600" height="970" decoding="async"></picture><div class="dunst"></div></div><canvas class="staub" aria-hidden="true"></canvas>
-<aside class="rail"><a class="brand" href="index.html">Hexenwerk</a><nav aria-label="Kapitel"><div class="toc"><a href="index.html#titelgeschichten"><b>Titelgeschichten</b><i></i><span>I</span></a><a href="index.html#zwischentoene"><b>Zwischentöne</b><i></i><span>II</span></a><a href="index.html#fundstuecke"><b>Fundstücke</b><i></i><span>III</span></a><a href="index.html#kern"><b>Im Kern</b><i></i><span>IV</span></a></div><div class="more"><a href="projekt.html">Projekt</a><a href="ueber.html" class="hier" aria-current="page">Über</a><a href="https://www.mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musikprojekt ↗</a></div></nav></aside>
+<div class="welt" aria-hidden="true"><picture><source type="image/avif" srcset="assets/images/renaissance/felsen-klein.avif 1280w, assets/images/renaissance/felsen.avif 1920w" sizes="(max-width:860px) 90vh, 150vw"><img class="berge" fetchpriority="low" src="assets/images/renaissance/felsen.jpg" alt="" width="1600" height="970" decoding="async"></picture><picture><source type="image/avif" srcset="assets/images/renaissance/fluss-klein.avif 1280w, assets/images/renaissance/fluss.avif 1920w" sizes="(max-width:860px) 90vh, 150vw"><img class="land" fetchpriority="low" src="assets/images/renaissance/fluss.jpg" alt="" width="1600" height="990" loading="lazy" decoding="async"></picture><div class="dunst"></div></div><canvas class="staub" aria-hidden="true"></canvas>
+<aside class="rail"><a class="brand" href="index.html">Hexenwerk</a><nav aria-label="Kapitel"><div class="toc"><a href="#person"><b>Person</b><i></i><span>I</span></a><a href="#interessen"><b>Interessen</b><i></i><span>II</span></a><a href="#veroeffentlicht"><b>Veröffentlicht</b><i></i><span>III</span></a><a href="#plattform"><b>Plattform</b><i></i><span>IV</span></a><a href="#kontakt"><b>Kontakt</b><i></i><span>V</span></a></div><div class="more"><a href="projekt.html">Projekt</a><a href="ueber.html" class="hier" aria-current="page">Über</a><a href="https://www.mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musikprojekt ↗</a></div></nav></aside>
 <details class="mob"><summary><span>Hexenwerk</span><em>Inhalt</em></summary><nav aria-label="Menü"><div class="toc"><a href="index.html#titelgeschichten"><b>Titelgeschichten</b><i></i><span>I</span></a><a href="index.html#zwischentoene"><b>Zwischentöne</b><i></i><span>II</span></a><a href="index.html#fundstuecke"><b>Fundstücke</b><i></i><span>III</span></a><a href="index.html#kern"><b>Im Kern</b><i></i><span>IV</span></a></div><div class="more"><a href="projekt.html">Projekt</a><a href="ueber.html" class="hier" aria-current="page">Über</a><a href="https://www.mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musikprojekt ↗</a></div></nav></details>
 <header class="kopf kopf--werk"><svg class="lines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g pathLength="1">
 <path pathLength="1" d="M0 0L1600 1000M1600 0L0 1000M800 0V1000M0 500H1600"/><path pathLength="1" d="M0 1000L800 0L1600 1000M0 0L800 1000L1600 0"/>
 <circle pathLength="1" cx="800" cy="500" r="309"/><circle pathLength="1" cx="800" cy="500" r="500"/><path pathLength="1" d="M494 0V1000M1106 0V1000M0 191H1600M0 809H1600"/></g></svg>
 <div class="kopf-text"><p class="over">Über</p><h1>Mika Maria Schöberl</h1><p class="lead">Publizistisch. Wissenschaftlich. Künstlerisch.</p></div><figure class="werk werk--foto"><picture><source type="image/avif" srcset="assets/images/brand/mika-portrait-klein.avif"><img src="assets/images/brand/mika-portrait-klein.jpg" alt="Porträt von Mika Maria Schöberl" width="1100" height="1956" decoding="async"></picture></figure>
 </header>
-<main id="main">
-<article class="panel paper projekt-body" id="ueber-content">
-
-        <section class="projekt-section rv">
-            <h2 class="projekt-heading">Person</h2>
-            <p>
-                Mika Maria Schöberl, geboren am 19.&nbsp;Juni 1989 in München, verbindet in der eigenen Arbeit vier Stränge, die ineinandergreifen: wissenschaftliche Forschung, publizistisches Schreiben, künstlerische Praxis und musiktherapeutisches Wirken.
-            </p>
-            <p>
-                Ausgangspunkt ist das Studium der Musikwissenschaft an der Ludwig-Maximilians-Universität München&nbsp;— mit einer Bachelorarbeit über Kate&nbsp;Bushs Werk ab 1985 und einer Masterarbeit zu psychoanalytischen Ansätzen in der Musik. Ergänzt durch ein Lehramtsstudium mit dem Unterrichtsfach <em>Evangelische Religionslehre</em>.
-            </p>
-            <p>
-                Diese Forschungslinie&nbsp;— zwischen Musik, Theologie und Kulturgeschichte&nbsp;— führt zur Figur der Hexe und ihrer Rückkehr in der aktuellen Kunst und Kultur.
-            </p>
-            <p>
-                Das publizistische Schaffen umfasst zwei Bücher beim <em>Mankau Verlag</em> sowie fortlaufende Kolumnen in <em>Naturarzt</em> (seit&nbsp;2021) und <em>Yoga&nbsp;Aktuell</em> (seit&nbsp;2025). Die künstlerische Arbeit findet ihren Ort in <em>Hexenwerk</em> und in einem <a href="https://www.mikamariamausshammer.com/musik/" class="focus-link" target="_blank" rel="noopener">Musikprojekt</a> unter dem früheren Nachnamen <em>Mika Maria Mausshammer</em>.
-            </p>
-            <p>
-                Ergänzend zu diesem Werk ist Mika Maria Schöberl als Koordinator*in im Masterprüfungsausschuss ME an der Technischen Universität München tätig.
-            </p>
-            <p>
-                <em>Hexenwerk</em> versammelt, was aus der Forschung zur Hexe entsteht: Titelgeschichten, Zwischentöne und Fundstücke.
-            </p>
-        </section>
-
-        <section class="projekt-section rv">
-            <h2 class="projekt-heading">Forschungsinteressen</h2>
-            <ul class="projekt-list">
-                <li><strong>Stimme und Performance</strong>&nbsp;– FLINTA*-Vokalität als ästhetische und politische Praxis</li>
-                <li><strong>Kulturelles Gedächtnis</strong>&nbsp;– Wie Popmusik historische Schichten aktiviert und transformiert</li>
-                <li><strong>Hexenfigur</strong>&nbsp;– Interdisziplinäre Denkfigur zwischen Kulturgeschichte, Gender Studies, Mythologie, Popkultur und Theologie</li>
-                <li><strong>Popmusikanalyse</strong>&nbsp;– Kate Bush, Björk, Tori Amos, Florence Welch und ihre Nachfolger*innen</li>
-            </ul>
-        </section>
-
-        <section class="projekt-section rv">
-            <h2 class="projekt-heading">Veröffentlicht &amp; gesendet</h2>
-            <p>
-                Monatliche Kolumnen in <em>Naturarzt</em> (seit&nbsp;2021) und <em>Yoga&nbsp;Aktuell</em> (seit&nbsp;2025); Essays und Beiträge u.&nbsp;a. in <em>VISIONEN</em>; einzelne Beiträge für <em>BR&nbsp;Heimat</em> und die <em>ARD-Mediathek</em>. Buchveröffentlichungen beim <em>Mankau Verlag</em>: <em>Grüne Seelen</em> (2021) und <em>50&nbsp;Wörter für Liebe</em> (2025).
-            </p>
-            <p>
-                Mehr zum publizistischen und beratenden Werk: <a href="https://funkenfangen.de" class="focus-link" target="_blank" rel="noopener">funkenfangen.de&nbsp;→</a>
-            </p>
-        </section>
-
-        <section class="projekt-section rv">
-            <h2 class="projekt-heading">Diese Plattform</h2>
-            <p>
-                <em>Hexenwerk</em> entsteht aus einem Forschungsprojekt und versammelt Titelgeschichten, Zwischentöne und kuratierte Fundstücke zur Figur der Hexe&nbsp;– für alle, die tiefer schauen wollen.
-            </p>
-            <p>
-                <a href="projekt.html" class="focus-link">Mehr über das Projekt →</a>
-            </p>
-        </section>
-
-        <section class="projekt-section rv">
-            <h2 class="projekt-heading">Kontakt &amp; Anfragen</h2>
-            <p>
-                <em>Hexenwerk</em> versteht sich ausdrücklich auch als Ressource für andere&nbsp;— für Recherche, Quellenarbeit, Lehre und Anschlussforschung. Fachliche Anfragen sind willkommen.
-            </p>
-            <p>
-                Besonders freue ich mich über Anfragen zu:
-            </p>
-            <ul class="projekt-list">
-                <li><strong>Fachvorträgen</strong> &amp; Keynotes (Kulturgeschichte, Popmusik, Hexenfigur, Stimme)</li>
-                <li><strong>Autor*innen-Anfragen</strong> (Interviews, Beiträge, Features)</li>
-                <li><strong>Lehraufträgen</strong> &amp; Workshops an Hochschulen, Schulen und Kultureinrichtungen</li>
-                <li><strong>Publikationen</strong> &amp; redaktionellen Kooperationen</li>
-                <li><strong>Wissenschaftlichem Austausch</strong> rund um die Figur der Hexe</li>
-            </ul>
-            <p>
-                <a href="mailto:mikamariaschoeberl@icloud.com" class="legal-link">mikamariaschoeberl@icloud.com</a>
-            </p>
-            <p class="ueber-response-hint">Antwort in der Regel innerhalb von 48&nbsp;Stunden.</p>
-        </section>
-
-    </article>
+<main id="main" class="folge">
+<section class="szene schatten straenge lauf" id="person"><div class="halt">
+<div><h2 class="titel">Person</h2>
+<p><span class="gross">Mika Maria Schöberl, geboren am 19.&nbsp;Juni 1989 in München, verbindet in der eigenen Arbeit vier Stränge, die ineinandergreifen:</span> <span class="zeile">wissenschaftliche Forschung,</span> <span class="zeile">publizistisches Schreiben,</span> <span class="zeile">künstlerische Praxis</span> <span class="zeile">und musiktherapeutisches Wirken.</span></p></div>
+<svg class="ringe" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="translate(-70 -70)"><circle r="150"/><circle class="fein" r="138" pathLength="60" stroke-dasharray=".4 .6"/><path d="M-150 0H150M0 -150V150" class="fein" vector-effect="non-scaling-stroke"/></g><g transform="translate(70 -70)"><circle r="150"/><circle class="fein" r="138" pathLength="60" stroke-dasharray=".4 .6"/><path d="M-150 0H150M0 -150V150" class="fein" vector-effect="non-scaling-stroke"/></g><g transform="translate(70 70)"><circle r="150"/><circle class="fein" r="138" pathLength="60" stroke-dasharray=".4 .6"/><path d="M-150 0H150M0 -150V150" class="fein" vector-effect="non-scaling-stroke"/></g><g transform="translate(-70 70)"><circle r="150"/><circle class="fein" r="138" pathLength="60" stroke-dasharray=".4 .6"/><path d="M-150 0H150M0 -150V150" class="fein" vector-effect="non-scaling-stroke"/></g></svg>
+</div></section>
+<div class="szene schatten"><div class="paar">
+<div class="bogen" data-t><p class="initial">Ausgangspunkt ist das Studium der Musikwissenschaft an der Ludwig-Maximilians-Universität München&nbsp;— mit einer Bachelorarbeit über Kate&nbsp;Bushs Werk ab 1985 und einer Masterarbeit zu psychoanalytischen Ansätzen in der Musik. Ergänzt durch ein Lehramtsstudium mit dem Unterrichtsfach <em>Evangelische Religionslehre</em>.</p></div>
+<figure class="tafelbild" data-t style="--r:2deg;--hub:-150px"><picture><source type="image/avif" srcset="assets/images/renaissance/seaspell.avif"><img src="assets/images/renaissance/seaspell.jpg" alt="Gemälde: eine Sirene mit Blütenkranz spielt ein Saiteninstrument" width="960" height="1204" loading="lazy" decoding="async"></picture><figcaption>Dante Gabriel Rossetti, A Sea-Spell, 1877</figcaption></figure>
+</div></div>
+<div class="szene schatten ruf">
+<p class="gross licht">Diese Forschungslinie&nbsp;— zwischen Musik, Theologie und Kulturgeschichte&nbsp;— führt zur Figur der Hexe und ihrer Rückkehr in der aktuellen Kunst und Kultur.</p>
+</div>
+<div class="szene schatten"><div class="paar paar--um">
+<figure class="tafelbild" data-t style="--r:-3deg;--hub:-150px"><picture><source type="image/avif" srcset="assets/images/renaissance/kirchner.avif"><img src="assets/images/renaissance/kirchner.jpg" alt="Gemälde: die Tänzerin Mary Wigman in Bewegung" width="960" height="1322" loading="lazy" decoding="async"></picture><figcaption>Ernst Ludwig Kirchner, Die tanzende Mary Wigman, 1933</figcaption></figure>
+<div class="bogen" data-t><p class="initial">Das publizistische Schaffen umfasst zwei Bücher beim <em>Mankau Verlag</em> sowie fortlaufende Kolumnen in <em>Naturarzt</em> (seit&nbsp;2021) und <em>Yoga&nbsp;Aktuell</em> (seit&nbsp;2025). Die künstlerische Arbeit findet ihren Ort in <em>Hexenwerk</em> und in einem <a href="https://www.mikamariamausshammer.com/musik/" class="focus-link" target="_blank" rel="noopener">Musikprojekt</a> unter dem früheren Nachnamen <em>Mika Maria Mausshammer</em>.</p>
+<p>Ergänzend zu diesem Werk ist Mika Maria Schöberl als Koordinator*in im Masterprüfungsausschuss ME an der Technischen Universität München tätig.</p></div>
+</div></div>
+<div class="szene schatten ruf">
+<p class="gross licht"><em>Hexenwerk</em> versammelt, was aus der Forschung zur Hexe entsteht: Titelgeschichten, Zwischentöne und Fundstücke.</p>
+</div>
+<section class="szene schatten" id="interessen" data-wechsel="--l">
+<h2 class="titel rv">Forschungs&shy;interessen</h2>
+<ul class="felder">
+<li><strong>Stimme und Performance</strong> <span><span class="strich">– </span>FLINTA*-Vokalität als ästhetische und politische Praxis</span></li>
+<li><strong>Kulturelles Gedächtnis</strong> <span><span class="strich">– </span>Wie Popmusik historische Schichten aktiviert und transformiert</span></li>
+<li><strong>Hexenfigur</strong> <span><span class="strich">– </span>Interdisziplinäre Denkfigur zwischen Kulturgeschichte, Gender Studies, Mythologie, Popkultur und Theologie</span></li>
+<li><strong>Popmusik&shy;analyse</strong> <span><span class="strich">– </span>Kate Bush, Björk, Tori Amos, Florence Welch und ihre Nachfolger*innen</span></li>
+</ul>
+</section>
+<section class="breit" id="veroeffentlicht">
+<h2 class="titel rv">Veröffentlicht &amp; gesendet</h2>
+<p class="werke"><span>Monatliche Kolumnen in <em>Naturarzt</em> (seit&nbsp;2021) und <em>Yoga&nbsp;Aktuell</em> (seit&nbsp;2025);</span> <span>Essays und Beiträge u.&nbsp;a. in <em>VISIONEN</em>;</span> <span>einzelne Beiträge für <em>BR&nbsp;Heimat</em> und die <em>ARD-Mediathek</em>.</span> <span>Buchveröffentlichungen beim <em>Mankau Verlag</em>: <em>Grüne Seelen</em> (2021) und <em>50&nbsp;Wörter für Liebe</em> (2025).</span></p>
+<p>Mehr zum publizistischen und beratenden Werk: <a href="https://funkenfangen.de" class="focus-link" target="_blank" rel="noopener">funkenfangen.de&nbsp;→</a></p>
+</section>
+<section class="szene frage" id="plattform">
+<div class="gestalt" data-t><picture><source type="image/avif" srcset="assets/images/renaissance/kreis-1-klein.avif 1100w, assets/images/renaissance/kreis-1.avif 1700w" sizes="(max-width:860px) 120vw, 62vw"><img class="fig " src="assets/images/renaissance/kreis-figur.jpg" alt="" width="1100" height="1602" loading="lazy" decoding="async" style="--m:url(assets/images/renaissance/kreis-maske1.png)"></picture></div>
+<h2 class="titel rv">Diese Plattform</h2>
+<p class="gross licht"><em>Hexenwerk</em> entsteht aus einem Forschungsprojekt und versammelt Titelgeschichten, Zwischentöne und kuratierte Fundstücke zur Figur der Hexe&nbsp;– für alle, die tiefer schauen wollen.</p>
+<p><a href="projekt.html" class="focus-link">Mehr über das Projekt →</a></p>
+</section>
+<section class="breit" id="kontakt">
+<h2 class="titel rv">Kontakt &amp; Anfragen</h2>
+<p class="schmal"><em>Hexenwerk</em> versteht sich ausdrücklich auch als Ressource für andere&nbsp;— für Recherche, Quellenarbeit, Lehre und Anschlussforschung. Fachliche Anfragen sind willkommen.</p>
+<p class="schmal">Besonders freue ich mich über Anfragen zu:</p>
+<ul class="anlass">
+<li><strong>Fachvorträgen</strong> &amp; Keynotes (Kulturgeschichte, Popmusik, Hexenfigur, Stimme)</li>
+<li><strong>Autor*innen-Anfragen</strong> (Interviews, Beiträge, Features)</li>
+<li><strong>Lehraufträgen</strong> &amp; Workshops an Hochschulen, Schulen und Kultureinrichtungen</li>
+<li><strong>Publikationen</strong> &amp; redaktionellen Kooperationen</li>
+<li><strong>Wissenschaftlichem Austausch</strong> rund um die Figur der Hexe</li>
+</ul>
+<p class="post"><a href="mailto:mikamariaschoeberl@icloud.com">mikamariaschoeberl@icloud.com</a></p>
+<p class="ueber-response-hint">Antwort in der Regel innerhalb von 48&nbsp;Stunden.</p>
+</section>
 </main>
 <footer class="foot"><p>&copy; 2026 – Alle Rechte vorbehalten</p><p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p></footer>
-<script src="assets/js/leistung.js?v=20261229g"></script>
-<script src="assets/js/seite.js?v=20261229g"></script>
-<script src="assets/js/staub.js?v=20261229g"></script>
+<script src="assets/js/leistung.js?v=20261229h"></script>
+<script src="assets/js/menue.js?v=20261229h"></script>
+<script src="assets/js/seite.js?v=20261229h"></script>
+<script src="assets/js/folge.js?v=20261229h"></script>
+<script src="assets/js/staub.js?v=20261229h"></script>
 </body>
 </html>
