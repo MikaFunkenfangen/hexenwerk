@@ -1,3 +1,6 @@
 # Die Projektseite ist in die Startseite eingezogen
 /projekt.html  /#projekt  301!
 /projekt  /#projekt  301!
+
+# Internes Handbuch nicht öffentlich ausliefern
+/HANDBUCH.md  /  302!
