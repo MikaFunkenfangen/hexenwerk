@@ -18,14 +18,14 @@
 .z1{--f1:#f3ecdd;--f2:#f0d59a;--weg:-1;font:400 calc(var(--g)*15)/1 Hermis,serif;letter-spacing:-.01em}
 .z2{--f1:#f0d59a;--f2:#fff6e2;--weg:1;font:italic 400 max(27px,calc(var(--g)*5.2))/1.1 var(--serif);margin-left:calc(var(--g)*9)}
 .z3{--f1:#c3d2ea;--f2:#fff;--weg:-1;font:400 calc(var(--g)*14.4)/1 Bjork,serif;margin-left:calc(var(--g)*4)}
-.z4{--f1:#eab08a;--f2:#fff0d8;--weg:1;font:italic 400 max(27px,calc(var(--g)*5.2))/1 var(--serif);margin-left:calc(var(--g)*20)}
+.z4{--f1:#eab08a;--f2:#fff0d8;--weg:1;font:italic 400 max(27px,calc(var(--g)*5.2))/1 var(--serif);margin-left:calc(var(--g)*11)}
 .z4 .glanz{white-space:nowrap}.z4 b{font:400 1.75em/1 Hermis,serif;letter-spacing:-.01em}
 .js .z2 .rv{transition-delay:.12s}.js .z3 .rv{transition-delay:.2s}.js .z4 .rv{transition-delay:.3s}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
  .glanz{color:transparent;background:linear-gradient(105deg,var(--f1) 38%,var(--f2) 50%,var(--f1) 62%) no-repeat;background-size:300% 100%;background-position:calc(130% - var(--t)*160%) 0;-webkit-background-clip:text;background-clip:text}
  .stufe-1 .glanz{background-position:50% 0}}
 @media(prefers-reduced-motion:no-preference){.zug{transform:translate3d(calc((.5 - var(--t))*var(--weg)*var(--g)*9),0,0)}}
-@media(max-width:860px){.z1{font-size:calc(var(--g)*19)}.z2{font-size:calc(var(--g)*7.8);margin-left:calc(var(--g)*5)}.z3{font-size:calc(var(--g)*19.4);margin-left:0}.z4{font-size:calc(var(--g)*7);margin-left:calc(var(--g)*7)}}
+@media(max-width:860px){.z1{font-size:calc(var(--g)*19)}.z2{font-size:calc(var(--g)*7.8);margin-left:calc(var(--g)*5)}.z3{font-size:calc(var(--g)*19.4);margin-left:0}.z4{font-size:calc(var(--g)*5.9);margin-left:calc(var(--g)*3)}}
 @media(max-width:960px) and (max-height:500px) and (orientation:landscape){.schau{--g:min(calc(var(--tw)*.01),calc(var(--svh)*1.15))}}
 @media print{.glanz{background:none!important}}
 /* Initiale */
