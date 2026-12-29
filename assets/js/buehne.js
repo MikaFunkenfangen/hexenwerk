@@ -21,7 +21,7 @@ let mx=0,my=0,zx=0,zy=0,laeuft=false,letzt=0,start=0;
 const hoehe=e=>e.getBoundingClientRect().top+scrollY;let M=null;
 function vermessen(){const id=s=>hoehe(document.querySelector(s));
  for(const o of buehnen){o.o=hoehe(o.t);o.h=o.t.offsetHeight}
- M={kap:chaps.map(hoehe),kar:karten.map(k=>[hoehe(k.parentElement.parentElement)+k.parentElement.offsetTop-k.parentElement.parentElement.offsetTop,k.parentElement.offsetHeight]),t:id('#titelgeschichten'),z:id('#zwischentoene'),k:id('#kern'),e:id('#ausblick')};weck()}
+ M={kap:chaps.map(hoehe),kar:karten.map(k=>[hoehe(k.parentElement.parentElement)+k.parentElement.offsetTop-k.parentElement.parentElement.offsetTop,k.parentElement.offsetHeight]),t:id('#titelgeschichten'),z:id('#zwischentoene'),k:id('#kern'),e:id('#ausblick'),u:document.documentElement.scrollHeight,p:id('#projekt')};weck()}
 // schreibt nur, was sich geändert hat
 const setz=(o,n,w)=>{const s=o._s||(o._s={});if(s[n]!==w){s[n]=w;o.style.setProperty(n,w)}},an=(e,n,w)=>{if(e.classList.contains(n)!==w)e.classList.toggle(n,w)};
 function ziel(o,h,y,jetzt){const top=o.o-y;o.nah=top<h*1.1&&top+o.h>-h*.1;
@@ -47,7 +47,8 @@ const W=document.querySelector('.welt'),berge=W.querySelector('.berge'),land=W.q
 function welt(h,y){const v=still?0:h,t=M.t-y+v,z=M.z-y+v,k=M.k-y+v,a=M.e-y;
  const ende=1-sanft((h*.95-a)/(h*.55)),b=sanft((-t-h*.6)/(h*.5))*ende,l=sanft((h*.1-z)/(h*.4))*ende,frei=b<.999&&l<.999;
  setz(W,'--b',b.toFixed(3));setz(W,'--l',l.toFixed(3));an(berge,'aus',b<.002||l>.999);an(land,'aus',l<.002);for(const e of saal)an(e,'aus',!frei);
- const hz=still?.3:(a<h?.35+klemm((h-a)/(h*3.5))*.5:klemm(y/Math.max(1,y+t+h)));if(frei)raum(hz,zx,zy,true);
+ // Kuppelreise: im Projektteil durch alle vier Kuppeln, am Seitenende noch einmal durch die letzte Öffnung
+ const hz=still?.08:(a<h?klemm(.72+(h-a)/Math.max(1,M.u-M.e)*.28):y<M.p-h*.75?klemm(y/Math.max(1,M.p-h*.75))*.06:.06+klemm((y-M.p+h*.75)/Math.max(1,M.t-M.p+h*1.25))*.94);if(frei)raum(hz,zx,zy,true);
  setz(W,'--bx',klemm(-t/Math.max(1,z-t)).toFixed(4));
  setz(W,'--lx',(klemm(-z/Math.max(1,a-z))*(innerWidth<h?.62:.4)).toFixed(4))}
 function weck(){if(!laeuft){laeuft=true;letzt=performance.now();requestAnimationFrame(bild)}}

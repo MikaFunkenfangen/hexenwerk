@@ -10,7 +10,7 @@ document.documentElement.classList.add('js');
   if(still)y=0;else{y+=(scrollY-y)*f;if(Math.abs(scrollY-y)<.5)y=scrollY}
   zx+=(mx-zx)*f;zy+=(my-zy)*f;window.zeiger=zx;
   const k=klemm(y/Math.max(1,ganz-h)),s=W.style;
-  window.raum&&raum(still?.2:k*.85,zx,zy,true);s.setProperty('--bx',k.toFixed(4));s.setProperty('--lx',k.toFixed(4));
+  window.raum&&raum(still?.08:k,zx,zy,true);s.setProperty('--bx',k.toFixed(4));s.setProperty('--lx',k.toFixed(4));
   if(beide){s.setProperty('--b',klemm((h*1.7-lo+scrollY)/(h*.5)).toFixed(3))}
   if(wechsel)s.setProperty(wechsel.dataset.wechsel,klemm((h*1.05-wo+scrollY)/(h*.6)).toFixed(3));
   kopf.style.setProperty('--p',still?0:klemm(y/h).toFixed(4));kopf.style.setProperty('--mx',zx.toFixed(3));kopf.style.setProperty('--my',zy.toFixed(3));
