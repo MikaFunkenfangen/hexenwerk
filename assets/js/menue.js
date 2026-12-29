@@ -18,7 +18,7 @@
  // Gemälde erst laden, wenn das Menü gebraucht wird
  const lade=()=>{if(bilder)return;bilder=P.map(p=>{const b=D.createElement('picture'),s=D.createElement('source'),i=new Image();s.type='image/avif';s.srcset=`assets/images/renaissance/menue/${p[2]}.avif`;i.alt='';i.decoding='async';b.append(s,i);tondo.append(b);i.src=`assets/images/renaissance/menue/${p[2]}.${p[2]=="fuller"?"png":"jpg"}`;return i})};
  const zeig=i=>{if(i===jetzt)return;let d=(-i*40-w)%360;if(d>180)d-=360;if(d<-180)d+=360;w+=d;jetzt=i;ring.style.setProperty('--w',w+'deg');[links,zahlen,bilder].forEach(l=>l.forEach((e,j)=>e.classList.toggle('da',j===i)))};
- const eigen=()=>{const s=P.findIndex(p=>p[1]===hier);if(s>=0)return s;const an=D.querySelector('.toc a.on');return start&&an?Math.max(0,P.findIndex(p=>p[1]===an.hash)):hier==='essay.html'||hier==='die-heckensitzende.html'||hier==='archiv-zwischentoene.html'?5:0};
+ const eigen=()=>{const s=P.findIndex(p=>p[1]===hier);if(s>=0)return s;const an=D.querySelector('.toc a.on');return start&&an?Math.max(0,P.findIndex(p=>p[1]===an.hash)):hier==='essay.html'||hier==='die-heckensitzende.html'||/^archiv-/.test(hier)?5:0};
  const rest=()=>[...D.body.children].filter(e=>e!==M&&e!==knopf&&!/SCRIPT/.test(e.tagName));
  let offen=false;
  const stell=(o,fokus)=>{if(o===offen)return;offen=o;if(o){lade();const i=eigen();if(jetzt<0){w=-i*40-150;ring.style.setProperty('--w',w+'deg');void ring.offsetWidth}zeig(i);M.scrollTop=0}

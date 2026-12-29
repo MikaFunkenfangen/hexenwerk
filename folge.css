@@ -58,7 +58,7 @@
  .js .lauf{height:calc(var(--svh)*380);padding-top:0;padding-bottom:0}
  .js .lauf .halt{position:-webkit-sticky;position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
  .js .lauf .zeile{opacity:.2;transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}.js .lauf .zeile.an{opacity:1}.js .lauf .zeile.jetzt{transform:translateX(.35em);color:#f0d59a}
- .js .straenge.lauf{height:calc(var(--svh)*260)}.js .straenge .zeile{opacity:.35}.js .straenge .zeile.jetzt{transform:none}.js .straenge .zeile:not(.an)::after{transform:scaleX(0)}
+ .js .straenge.lauf{height:calc(var(--svh)*145)}.js .straenge .zeile{opacity:.35}.js .straenge .zeile.jetzt{transform:none}.js .straenge .zeile:not(.an)::after{transform:scaleX(0)}
  .js .wandel .halt{display:flex;flex-direction:column;justify-content:center}
  .js .wandel .text{position:relative;z-index:2;max-width:62%}
  .js .wandel .vier{display:block;margin:0;position:absolute;right:0;top:0;bottom:0;width:36%}

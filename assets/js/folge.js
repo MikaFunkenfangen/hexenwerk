@@ -12,9 +12,10 @@
   let c=-1;kap.forEach((k,i)=>{if(k-scrollY<H*.5)c=i});if(c!==cur){cur=c;marken.forEach((m,i)=>{m.classList.toggle('on',i===c);i===c?m.setAttribute('aria-current','true'):m.removeAttribute('aria-current')})}
   for(const o of treib){const a=o.o-y;if(a<H*1.2&&a+o.h>-H*.2)o.e.style.setProperty('--t',klemm((H-a)/(H+o.h)).toFixed(4))}
   for(const o of licht){const n=Math.round(klemm((H*.86-(o.o-y))/(H*.42+o.h*.6))*o.w.length);if(n!==o.n){o.n=n;o.w.forEach((w,i)=>w.classList.toggle('an',i<n))}}
-  for(const o of laeufe){const a=o.o-y;if(a>H*1.2||a+o.h<-H*.2)continue;const p=klemm(-a/(o.h-H)),n=o.z.length,i=a>H*.35?-1:Math.min(n-1,Math.floor(p*(n+.35)));
+  for(const o of laeufe){const a=o.o-y;if(a>H*1.2||a+o.h<-H*.2)continue;// beginnt schon beim Hereinkommen und ist nach kurzem Halt fertig
+   const p=klemm((H*.6-a)/(o.h-H+H*.4)),n=o.z.length,i=Math.min(n,Math.floor(p*(n+1)))-1;
    if(i!==o.i){o.i=i;o.z.forEach((z,j)=>{z.classList.toggle('an',j<=i);z.classList.toggle('jetzt',j===i)});const b=Math.max(0,i);o.f.forEach((f,j)=>{f.classList.toggle('an',j===b);f.classList.toggle('war',j<b)})}
-   const k=klemm(p*1.25),s=1-k*k*(3-2*k);o.r.forEach((r,j)=>r.setAttribute('transform',`translate(${[-1,1,1,-1][j]*(70+s*76)} ${[-1,-1,1,1][j]*(70+s*76)}) rotate(${(j%2?1:-1)*s*160})`))}
+   const k=klemm(p*1.08),s=1-k*k*(3-2*k);o.r.forEach((r,j)=>r.setAttribute('transform',`translate(${[-1,1,1,-1][j]*(70+s*76)} ${[-1,-1,1,1][j]*(70+s*76)}) rotate(${(j%2?1:-1)*s*160})`))}
   if(y!==scrollY)requestAnimationFrame(bild);else an=false};
  const weck=()=>{if(!an){an=true;alt=performance.now();requestAnimationFrame(bild)}};
  addEventListener('scroll',weck,{passive:true});leistung.vermessen(()=>{mass();weck()})})();

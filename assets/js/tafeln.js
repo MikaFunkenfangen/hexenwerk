@@ -13,6 +13,6 @@ const lauf=t=>{const h=innerHeight,y=scrollY,f=1-Math.exp(-Math.min(64,t-alt||16
 const weck=()=>{if(!an){an=true;alt=performance.now();requestAnimationFrame(lauf)}};
 addEventListener('scroll',weck,{passive:true});leistung.vermessen(mass)})();
 // Rückweg aus dem Archiv: sofort zur Archiv-Tafel springen, ohne lange Scrollfahrt
-if(/^#zum-archiv(-zwischentoene)?$/.test(location.hash)){const hin=()=>{const z=document.getElementById(location.hash.slice(1));z&&z.scrollIntoView({behavior:'instant',block:'center'})};
+if(/^#zum-archiv(-zwischentoene|-fundstuecke)?$/.test(location.hash)){const hin=()=>{const z=document.getElementById(location.hash.slice(1));z&&z.scrollIntoView({behavior:'instant',block:'center'})};
  let ruhig=true;for(const n of['wheel','touchstart','keydown','pointerdown'])addEventListener(n,()=>{ruhig=false},{once:true,passive:true});
  hin();document.fonts.ready.then(()=>ruhig&&hin());addEventListener('load',()=>requestAnimationFrame(()=>ruhig&&hin()))}
