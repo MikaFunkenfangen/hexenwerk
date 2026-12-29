@@ -1,6 +1,6 @@
 // Menü: Siegel und Himmelsscheibe. Ohne JavaScript bleiben die einfachen Menüs der Seiten stehen
 (()=>{const D=document,R=D.documentElement,start=!!D.getElementById('titelgeschichten'),hier=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')+'.html',k=h=>start?'#'+h:'index.html#'+h;
- const P=[['Startseite',start?'#top':'index.html','kreis'],['Titelgeschichten',k('titelgeschichten'),'baldung'],['Zwischentöne',k('zwischentoene'),'goya'],['Fundstücke',k('fundstuecke'),'duerer'],['Im Kern',k('kern'),'trank'],['Archiv','archiv.html','seaspell'],['Projekt','projekt.html','morgan'],['Über','ueber.html','mika'],['Musikprojekt','https://www.mikamariamausshammer.com/musik/','fuller']],Z=['','I','II','III','IV','V','VI','VII','VIII'];
+ const P=[['Startseite',start?'#top':'index.html','kreis'],['Titelgeschichten',k('titelgeschichten'),'baldung'],['Zwischentöne',k('zwischentoene'),'goya'],['Fundstücke',k('fundstuecke'),'duerer'],['Im Kern',k('kern'),'trank'],['Archiv','archiv.html','seaspell'],['Projekt',k('projekt'),'morgan'],['Über','ueber.html','mika'],['Musikprojekt','https://www.mikamariamausshammer.com/musik/','fuller']],Z=['','I','II','III','IV','V','VI','VII','VIII'];
  // Startseite trägt statt einer Zahl einen Stern
  const stern='M0-26L5-9 18-18 9-5 26 0 9 5 18 18 5 9 0 26-5 9-18 18-9 5-26 0-9-5-18-18-5-9Z';
  const strahl=(n,a,b)=>{let d='';for(let i=0;i<n;i++){const w=i*2*Math.PI/n,c=Math.cos(w),s=Math.sin(w);d+=`M${(500+a*c).toFixed(1)} ${(500+a*s).toFixed(1)}L${(500+b*c).toFixed(1)} ${(500+b*s).toFixed(1)}`}return d};

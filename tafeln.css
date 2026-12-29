@@ -34,3 +34,14 @@
 .arch a.zeile:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 @media(max-width:860px){.arch .zeile{grid-template-columns:84px minmax(0,1fr);align-items:start}.arch .datum{grid-column:2;text-align:left}.archiv .leiste{padding:8px var(--pad)}.zurueck{padding:0 14px;font-size:18px}}
 @media(max-width:860px){.archiv .leiste .brand{font-size:21px}.archiv .leiste .zurueck{font-size:16px}}
+
+/* ===== Projekt auf der Startseite: Text frei vor dem Renaissance-Raum ===== */
+.intro.panel{margin-bottom:calc(var(--svh)*30)}
+.projekt{padding-bottom:calc(var(--svh)*80)}
+.projekt,.ausblick{scroll-margin-top:0}
+.format-text{max-width:33em;margin-bottom:max(36px,min(5vw,72px));font-size:22px;line-height:1.5}
+.format-text a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media(max-width:860px){.format-text{font-size:20.5px}}
+/* Gemälde darüber geht weich in den Raum über */
+.ausblick::before{content:"";position:absolute;top:0;right:0;left:0;height:calc(var(--svh)*60);z-index:-2;background:linear-gradient(#0d0a08,rgba(13,10,8,.7) 40%,transparent)}
+.ausblick .szene:first-child::before{background:linear-gradient(transparent 20%,rgba(13,10,8,.62) 60%,transparent)}
