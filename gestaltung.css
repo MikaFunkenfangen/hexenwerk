@@ -244,7 +244,7 @@ body{background:none}
 
 /* ===== Raum und zweite Landschaft ===== */
 /* echter Raum (raum.js); das Foto selbst ist nur Ersatz, falls der Browser kein 3D kann */
-.welt .raum-foto{top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.welt .raum-foto{top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:52% 100%}
 .raum{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.raum.da{opacity:1}
 .berge{--w:max(172vw,245vh);width:var(--w);left:calc((100vw - var(--w))*(.12 + var(--bx,0)*.5));top:0;transform-origin:45% 25%;transform:scale(calc(1 + var(--bx,0)*.14));opacity:var(--b,0)}
 /* ===== Die Moderne: Loïe Fuller als Lichtgestalt, davor zwei schwebende Blätter ===== */
@@ -281,7 +281,7 @@ picture{display:contents}picture>source{display:none}
 .stufe-2 .front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(0deg,rgba(13,10,8,.94) 8%,transparent)}
 .stufe-2 .rauch{mix-blend-mode:normal;opacity:.35}
 .stufe-2 .raum{display:none}
-.stufe-2 .welt .raum-foto{transform:scale(calc(1.02 + var(--hz,0)*.5));transform-origin:50% 62%;will-change:transform}
+.stufe-2 .welt .raum-foto{transform:scale(calc(1.02 + var(--hz,0)*.6));transform-origin:50% 88%;will-change:transform}
 /* ===== Ältere Browser ohne Abstände in Flex-Reihen (Safari bis 14) ===== */
 @supports not (inset:0){.essay-card-tags>*,.essay-hero-tags>*{margin-right:16px}.archiv-specimen-meta>*,.zum-archiv>*{margin-right:12px}.zurueck{white-space:pre}.leiste>*{margin-right:12px}}
 /* ===== Handy im Querformat: Gemälde rechts, Text links, alles passt in die Höhe ===== */
