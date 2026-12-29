@@ -343,3 +343,13 @@ picture{display:contents}picture>source{display:none}
 @media(max-width:960px) and (max-height:500px) and (orientation:landscape){
  .hero .shade{background:linear-gradient(0deg,rgba(13,10,8,.9),transparent 50%),linear-gradient(90deg,var(--ink) 6%,rgba(13,10,8,.6) 30%,transparent 60%)}
 }
+/* ===== Große Bildschirme: Textflächen sind nur so breit wie ihr Text, die Schrift wächst mit, daneben bleibt der Raum sichtbar ===== */
+:root{--fs:22px;--rechts:max(24px,min(7vw,120px))}
+@media(min-width:861px){
+ :root{--fs:max(22px,min(1.35vw,28px))}
+ .panel.intro{max-width:calc(var(--fs)*32 + var(--pad)*2)}
+ .intro-inner{max-width:none}.intro-text,.intro-text-secondary{font-size:var(--fs)}
+ .archiv-specimen{max-width:none}
+ .essay-card-excerpt,.exkurse-excerpt{font-size:max(20px,min(1.2vw,25px))}
+ .essay-card-title{font-size:max(25px,min(2.7vw,50px))}.exkurse-title{font-size:max(23px,min(2.4vw,42px))}
+}

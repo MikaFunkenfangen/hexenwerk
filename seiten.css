@@ -62,6 +62,16 @@
  .seite .panel{margin-right:0}.essay-fullbleed{margin-right:0;height:calc(var(--svh)*95)}.essay-download{margin-right:0}
  .projekt-body p,.projekt-list li,.essay-body p{font-size:20px}.seite main{margin-bottom:calc(var(--svh)*45)}
 }
+/* Große Bildschirme: Blätter so breit wie ihr Text (Maße --fs und --rechts in gestaltung.css) */
+@media(min-width:861px){
+ .panel.projekt-body{max-width:calc(18rem + max(32px,min(4vw,72px)) + var(--fs)*29 + var(--pad)*2)}
+ .projekt-body p,.projekt-list li{font-size:max(21px,calc(var(--fs) - 1px))}
+ .panel.essay-body,.panel.essay-footer,.essay-download{--blatt:calc(var(--fs)*36 + var(--pad)*2);max-width:var(--blatt);margin-left:max(var(--rail),calc(var(--rail) + (100% - var(--rail) - var(--rechts) - var(--blatt))/2))}
+ .essay-body>*,.essay-footer>*{max-width:calc(var(--fs)*28.4)}.essay-body>.essay-pullquote{max-width:none}
+ .essay-body p:not(.essay-subtitle-line){font-size:var(--fs)}.essay-body .essay-pullquote p{font-size:max(35px,min(3.5vw,56px))}
+ .essay-download-link{margin-left:max(0px,calc((100% - var(--fs)*28.4)/2))}
+}
+@media(min-width:1100px){.projekt-section{grid-template-columns:minmax(0,18rem) minmax(0,calc(var(--fs)*29))}}
 @media(prefers-reduced-motion:reduce){.kopf .lines,.werk,.kopf-text{transform:none}}
 /* Druck, auch für „Als PDF herunterladen“ */
 @media print{
