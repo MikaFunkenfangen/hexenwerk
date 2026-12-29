@@ -332,3 +332,14 @@ picture{display:contents}picture>source{display:none}
 /* Auftakt der Startseite: dunkel beginnen, Gemälde zuerst, Raum danach (buehne.js) */
 .welt{transition:opacity 1.4s}.auftakt .welt{opacity:0}
 .auftakt:not(.js) .hero{--q:0}.auftakt:not(.js) .hero .plate-text,.auftakt:not(.js) .hero .cap,.auftakt:not(.js) .mob{visibility:hidden}
+/* ===== Titelbild: nur das Gemälde. Seine Landschaft läuft nach links weiter, der Raum bleibt hier verdeckt ===== */
+.track>.hero{background:var(--ink)}
+.saum{display:none}
+@media(min-width:861px),(max-width:960px) and (max-height:500px) and (orientation:landscape){
+ .plate--side .saum{display:block;overflow:visible;z-index:0;opacity:calc(var(--q)*1.6 - .5)}
+ .saum img{position:absolute;top:0;left:-60%;width:106%;height:100%;max-width:none;transform-origin:108.5% 62%;transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-9px + var(--p)*-3%),0) scale(calc(1.05 + var(--p)*.22))}
+ .hero .shade{background:linear-gradient(0deg,rgba(13,10,8,.96),rgba(13,10,8,.6) 28%,transparent 58%),linear-gradient(90deg,rgba(13,10,8,.86),rgba(13,10,8,.55) 26%,transparent 58%)}
+}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){
+ .hero .shade{background:linear-gradient(0deg,rgba(13,10,8,.9),transparent 50%),linear-gradient(90deg,var(--ink) 6%,rgba(13,10,8,.6) 30%,transparent 60%)}
+}
