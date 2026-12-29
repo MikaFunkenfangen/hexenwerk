@@ -300,6 +300,35 @@ picture{display:contents}picture>source{display:none}
 .plate--moderne .cap{text-shadow:0 0 10px #0d0a08,0 0 4px #0d0a08,0 0 2px #0d0a08}
 /* Tablet hochkant: Blätter oben, Loïe Fuller frei darunter */
 @media(min-width:600px) and (max-width:860px) and (orientation:portrait){.fuller{--w:122vw;bottom:9vh}.blatt--kirchner{width:33vw;left:6%;top:9%}.blatt--lautrec{width:23vw;right:7%;top:12%}}
+/* Im Kern: die Hexe sitzt frei in der Landschaft, die aus den Fundstücken weiterläuft. Bewegung ist am Kelch verankert, damit er im Bild bleibt */
+.schein{position:absolute;top:0;right:0;bottom:0;left:0;opacity:var(--q);background:radial-gradient(ellipse 40% 58% at 66% 30%,rgba(176,206,204,.34),rgba(120,160,165,.14) 55%,transparent)}
+.plate--trank .lay{transform-origin:89% 38%}
+.plate--trank .front{z-index:2}.plate--trank .focus-inner,.plate--trank .cap{z-index:3}.plate--trank .focus-text{text-shadow:0 1px 14px rgba(13,10,8,.75)}
+.plate--trank .fig{transform:translate3d(calc(var(--mx)*14px + (1 - var(--q))*-9%),calc(var(--my)*10px),0) scale(calc(1 + var(--p)*.2))}
+@media(min-width:861px){
+ .plate--side.plate--trank .front{-webkit-mask-image:linear-gradient(0deg,transparent 3%,#000 38%);mask-image:linear-gradient(0deg,transparent 3%,#000 38%)}
+ .plate--trank .shade{background:linear-gradient(0deg,rgba(13,10,8,.94),rgba(13,10,8,.55) 26%,transparent 54%),linear-gradient(90deg,rgba(13,10,8,.5),transparent 52%)}
+}
+@media(max-width:860px){
+ .schein{background:radial-gradient(ellipse 80% 34% at 56% 20%,rgba(176,206,204,.42),rgba(120,160,165,.16) 60%,transparent)}
+ .plate--trank .fig{transform:translate3d(0,0,0) scale(calc(1 + var(--p)*.16))}
+}
+@media(min-width:861px) and (orientation:portrait){
+ .plate--side.plate--trank .frame{left:0;--fw:100vw}.plate--side.plate--trank .world{--w:100vw;top:54px}
+ .plate--side.plate--trank .front{-webkit-mask-image:linear-gradient(0deg,transparent 28%,#000 45%);mask-image:linear-gradient(0deg,transparent 28%,#000 45%)}
+ .plate--trank .shade{background:linear-gradient(0deg,var(--ink) 24%,rgba(13,10,8,.7) 36%,transparent 58%)}.schein{background:radial-gradient(ellipse 80% 34% at 56% 24%,rgba(176,206,204,.36),rgba(120,160,165,.14) 60%,transparent)}
+}
+@media(max-width:480px) and (max-height:740px) and (orientation:portrait){
+ .plate--trank .world{top:-24px}.plate--trank .focus-text{font-size:17px;line-height:1.38}.plate--trank .focus-title{font-size:32px;margin-bottom:10px}
+ .plate--trank .front{-webkit-mask-image:linear-gradient(0deg,transparent 60%,#000 76%);mask-image:linear-gradient(0deg,transparent 60%,#000 76%)}
+}
+@media(min-width:600px) and (max-width:860px) and (orientation:portrait){
+ .plate--trank .front{-webkit-mask-image:linear-gradient(0deg,transparent 30%,#000 47%);mask-image:linear-gradient(0deg,transparent 30%,#000 47%)}
+ .plate--trank .shade{background:linear-gradient(0deg,var(--ink) 26%,rgba(13,10,8,.7) 38%,transparent 60%)}
+}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){
+ .plate--side.plate--trank .front{-webkit-mask-image:linear-gradient(0deg,transparent,#000 24%)!important;mask-image:linear-gradient(0deg,transparent,#000 24%)!important}
+}
 
 /* Auftakt der Startseite: dunkel beginnen, Gemälde zuerst, Raum danach (buehne.js) */
 .welt{transition:opacity 1.4s}.auftakt .welt{opacity:0}
