@@ -47,8 +47,8 @@ const W=document.querySelector('.welt'),berge=W.querySelector('.berge'),land=W.q
 function welt(h,y){const v=still?0:h,t=M.t-y+v,z=M.z-y+v,k=M.k-y+v,a=M.e-y;
  const ende=1-sanft((h*.95-a)/(h*.55)),b=sanft((-t-h*.6)/(h*.5))*ende,l=sanft((h*.1-z)/(h*.4))*ende,frei=b<.999&&l<.999;
  setz(W,'--b',b.toFixed(3));setz(W,'--l',l.toFixed(3));an(berge,'aus',b<.002||l>.999);an(land,'aus',l<.002);for(const e of saal)an(e,'aus',!frei);
- // Kamerafahrt: im Projektteil einmal ganz auf die Kuppel zu, am Seitenende noch einmal das letzte Stück
- const hz=still?.08:(a<h?klemm(.72+(h-a)/Math.max(1,M.u-M.e)*.28):y<M.p-h*.75?klemm(y/Math.max(1,M.p-h*.75))*.06:.06+klemm((y-M.p+h*.75)/Math.max(1,M.t-M.p+h*1.25))*.94);if(frei)raum(hz,zx,zy,true);
+ // Kamerafahrt: im Projektteil einmal ganz auf die Kuppel zu, am Seitenende noch einmal langsam bis hinauf in die Laterne
+ const hz=still?.08:(a<h?klemm(.16+(h-a)/Math.max(1,M.u-M.e)*.84):y<M.p-h*.75?klemm(y/Math.max(1,M.p-h*.75))*.06:.06+klemm((y-M.p+h*.75)/Math.max(1,M.t-M.p+h*1.25))*.94);if(frei)raum(hz,zx,zy,true);
  setz(W,'--bx',klemm(-t/Math.max(1,z-t)).toFixed(4));
  setz(W,'--lx',(klemm(-z/Math.max(1,a-z))*(innerWidth<h?.62:.4)).toFixed(4))}
 function weck(){if(!laeuft){laeuft=true;letzt=performance.now();requestAnimationFrame(bild)}}

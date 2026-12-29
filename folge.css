@@ -29,15 +29,15 @@
 @media(max-width:960px) and (max-height:500px) and (orientation:landscape){.schau{--g:min(calc(var(--tw)*.01),calc(var(--svh)*1.15))}}
 @media print{.glanz{background:none!important}}
 /* Schluss der Startseite: bewusst hell. Drei verschlungene Reife (Borromäische Ringe), beim Scrollen finden sie zusammen */
-.schluss{--auf:max(0,calc(.52 - var(--t,.52)));position:relative;overflow:hidden;margin:calc(var(--svh)*16) 0 0 var(--rail);min-height:calc(var(--svh)*100);padding:max(70px,calc(var(--svh)*11)) max(34px,5vw) max(60px,calc(var(--svh)*9)) max(34px,4.4vw);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:max(26px,3vw);align-items:center;background:#c3d2ea;color:#15110e;border-top-right-radius:min(46vw,calc(var(--svh)*78))}
+.schluss{--auf:max(0,calc(.52 - var(--t,.52)));position:relative;overflow:hidden;margin:calc(var(--svh)*60) 0 0 var(--rail);min-height:calc(var(--svh)*100);padding:max(70px,calc(var(--svh)*11)) max(34px,5vw) max(60px,calc(var(--svh)*9)) max(34px,4.4vw);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:max(26px,3vw);align-items:center;background:#c3d2ea;color:#15110e;border-top-right-radius:min(46vw,calc(var(--svh)*78));border-bottom-left-radius:min(30vw,calc(var(--svh)*34))}
 .schluss h2{font-weight:400}.schluss h2 span{overflow-wrap:break-word}
 .schluss .s1,.schluss .s2{display:block}
-.s1{font:400 max(38px,min(calc(var(--tw)*.066),calc(var(--svh)*11.5),124px))/1.02 Hermis,serif;letter-spacing:-.01em}
+.s1{font:400 max(38px,min(calc(var(--tw)*.069),calc(var(--svh)*13),132px))/1.02 Hermis,serif;letter-spacing:-.01em}
 .s2{font:400 max(29px,min(calc(var(--tw)*.05),calc(var(--svh)*8.4),94px))/1.1 Bjork,serif;color:#8c3a1f;margin-top:.5em}
-.folge .schluss p{font-size:max(20px,min(1.55vw,calc(var(--svh)*2.9),28px));line-height:1.48;max-width:31em;margin-top:1.5em}
 .reife{display:block;width:100%;max-height:calc(var(--svh)*80);overflow:visible}
 .reif{transform-box:view-box;transform-origin:50% 54%}
 .reif circle,.reif path{fill:none}.reif .fuge{stroke:#c3d2ea;stroke-width:90}.reif .band{stroke-width:68}
+.knoten{opacity:calc(1 - var(--auf)*28)}
 .reif text{font:400 45px Hermis,serif;text-anchor:middle;fill:#f3ecdd}
 .reif-a .band{stroke:#8c3a1f}.reif-b .band{stroke:#1f3566}.reif-c .band{stroke:#d9a441}.reif-c text{fill:#15110e}
 @media(prefers-reduced-motion:no-preference){
@@ -47,8 +47,16 @@
 @media(max-width:860px){.schluss{margin-left:0;grid-template-columns:minmax(0,1fr);padding:84px var(--pad) 54px;gap:44px;border-top-right-radius:44vw}
  .s1{font-size:max(36px,min(11.6vw,86px))}.s2{font-size:max(26px,min(8vw,60px))}.reife{max-width:620px;margin:0 auto}}
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){.reif-a{transform:translate(calc(var(--auf)*1100px),0) rotate(calc(var(--auf)*150deg))}.reif-b{transform:translate(calc(var(--auf)*300px),calc(var(--auf)*900px)) rotate(calc(var(--auf)*-170deg))}}
-@media(max-width:960px) and (max-height:500px) and (orientation:landscape){.schluss{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:34px var(--pad) 30px;gap:24px;border-top-right-radius:78vh}.s1{font-size:34px}.s2{font-size:25px}.folge .schluss p{font-size:16.5px;margin-top:1em}}
-@media print{.reife{display:none}.schluss{background:none;margin:0;min-height:0}}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){.schluss{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:34px var(--pad) 30px;gap:24px;border-top-right-radius:78vh}.s1{font-size:34px}.s2{font-size:25px}}
+/* Ausklang: der letzte Absatz groß vor der Kuppel, dazwischen bleibt der Blick auf die Architektur frei */
+.ausklang{position:relative;padding:calc(var(--svh)*85) 0 calc(var(--svh)*24)}
+.ausklang p{position:relative;padding:calc(var(--svh)*20) max(34px,7vw) calc(var(--svh)*20) calc(var(--rail) + 12px)}
+.folge .ausklang p+p{margin-top:calc(var(--svh)*62)}
+.ausklang .licht{display:block;text-shadow:0 0 22px rgba(13,10,8,.75);text-wrap:balance}
+.k1{font:400 max(40px,min(calc(var(--tw)*.098),calc(var(--svh)*19),190px))/1.02 Hermis,serif;letter-spacing:-.01em}
+.k2{font:400 max(29px,min(calc(var(--tw)*.047),calc(var(--svh)*8),86px))/1.18 var(--serif)}
+@media(max-width:860px){.ausklang p{padding-left:var(--pad);padding-right:var(--pad)}.k1{font-size:max(38px,min(12.4vw,calc(var(--svh)*17),100px))}.k2{font-size:max(27px,min(7.7vw,calc(var(--svh)*8.6),58px))}}
+@media print{.reife{display:none}.ausklang,.ausklang p{padding:8pt 0}.schluss{background:none;margin:0;min-height:0}}
 /* Initiale */
 .initial::first-letter{font:400 4.6em/.74 Hermis,serif;float:left;padding:.07em .09em 0 0;color:var(--rust)}
 /* Papierbogen, schwebt leicht versetzt */

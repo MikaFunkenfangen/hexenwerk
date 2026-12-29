@@ -190,6 +190,7 @@ Die Ecken sind gerade. Rund sind nur Siegel, Himmelsscheibe und Rundbilder.
 - **Landschaften:** Sie ziehen langsam seitlich vorbei.
 - **Schauzeile:** Die vier Zeilen gleiten beim Scrollen gegeneinander, ein Lichtschein wandert durch die Buchstaben. Ab Sparstufe 1 steht das Licht still (`.schau` in `folge.css`).
 - **Schluss der Startseite:** Drei Ringe, einer je Format, finden beim Scrollen zusammen (Borromäische Ringe: keiner hält ohne die anderen). Nur hier ist die Fläche hell, als bewusster Stilbruch (`.schluss` in `folge.css`).
+- **Ausklang:** Danach steht der letzte Absatz groß vor der Kuppel, dazwischen bleibt der Blick frei. Die Kamera fährt dabei noch einmal langsam vom Gewölbe bis hinauf in die Laterne (`.ausklang` in `folge.css`, Kameraweg in `buehne.js`).
 - **Goldstaub:** Er schwebt über allem, am Computer rund 150 Körner, am Handy 55.
 - **Maus:** Raum und Bilder folgen am Computer leicht dem Zeiger.
 - **Tempo:** Die typische Bewegung startet schnell und läuft weich aus (`cubic-bezier(.16,1,.3,1)`), meist 0,5 bis 1,5 Sekunden.
