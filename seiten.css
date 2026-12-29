@@ -1,0 +1,72 @@
+/* Unterseiten: Projekt, Über, Essays, Impressum, Datenschutz */
+.seite{--b:1;--l:1}
+.welt .land+picture .berge,.seite--essay .land~.berge{opacity:var(--b,0)}
+.rail a.hier{opacity:1;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.seite .staub{z-index:2}
+.seite p .focus-link{display:inline;margin:0;padding:0;background:none;color:inherit}
+/* Kopf */
+.kopf{--p:0;--mx:0;--my:0;position:relative;min-height:88svh;display:grid;align-content:end;gap:40px;padding:120px var(--pad) clamp(48px,9vh,96px) calc(var(--rail) + 12px);overflow:clip}
+.kopf::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,10,8,.72),transparent 70%)}
+.kopf .lines{z-index:0;transform:scale(calc(1 + var(--p)*.5)) rotate(calc(var(--p)*12deg))}
+.kopf-text{position:relative;z-index:2;min-width:0;transform:translate3d(calc(var(--mx)*-6px),calc(var(--p)*-9svh),0)}
+.kopf h1{font:400 clamp(46px,7.6vw,124px)/1 Hermis,serif;letter-spacing:-.01em;text-wrap:balance}
+.kopf h1.mittel{font-size:clamp(38px,5.2vw,86px);line-height:1.04}
+.kopf h1.lang{font-size:clamp(36px,7vw,112px);hyphens:manual}
+.kopf .lead{margin-top:.7em}
+.werk{position:relative;z-index:1;margin:0;transform:translate3d(calc(var(--mx)*22px),calc(var(--my)*14px + var(--p)*-26svh),0) rotate(calc(2.5deg - var(--p)*5deg))}
+.werk img{display:block;width:100%;height:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.werk figcaption{font-size:15px;font-style:italic;opacity:.8;margin-top:12px}
+.essay-hero-tags{display:flex;flex-wrap:wrap;gap:4px 16px;font-style:italic;color:var(--gold);font-size:19px;margin-bottom:16px}
+.essay-hero-meta{margin-top:26px;font-size:20px}.essay-hero-byline{font-size:20px}.essay-hero-credit{font-size:18px;opacity:.85;margin-top:8px}
+@media(min-width:861px){.kopf:has(.werk){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:clamp(32px,5vw,90px)}
+ .werk{justify-self:end;width:min(100%,58svh)}.werk--foto{width:min(100%,42svh)}}
+/* Textflächen */
+.seite .panel{position:relative;z-index:3;margin-bottom:0}
+.seite main{margin-bottom:70svh}
+.seite p a,.seite li a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.seite p a:hover,.seite li a:hover{color:var(--rust)}
+.projekt-body p,.projekt-list li{font-size:21px;hyphens:auto;overflow-wrap:break-word}
+.projekt-section{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(34px,4.4vw,60px) 0;border-top:1px solid rgba(30,23,18,.35)}
+.projekt-section:first-child{border-top:0;padding-top:0}
+.projekt-heading{font:400 clamp(25px,2.5vw,36px)/1.2 Bjork,serif;hyphens:auto;overflow-wrap:break-word}
+.projekt-section h3{font:400 23px/1.3 Bjork,serif;margin-top:10px}
+.projekt-list{list-style:none;padding:0}.projekt-list li{padding:12px 0;border-top:1px solid rgba(30,23,18,.18)}.projekt-list li:first-child{border-top:0;padding-top:0}
+.projekt-portrait{margin:clamp(20px,3vw,40px) 0 clamp(44px,6vw,80px)}.projekt-portrait img{width:100%;height:auto}
+.ueber-response-hint{font-style:italic}
+@media(min-width:1100px){.projekt-section{grid-template-columns:minmax(0,18rem) minmax(0,40rem);gap:0 clamp(32px,4vw,72px)}
+ .projekt-section>*+*:not(.projekt-heading):not(.projekt-heading+*){margin-top:18px}
+ .projekt-section>*{grid-column:2}.projekt-section>.projekt-heading{grid-column:1;grid-row:1/span 40}.projekt-portrait{margin-left:calc(18rem + clamp(32px,4vw,72px));max-width:40rem}}
+/* Essay */
+.essay-body>*,.essay-footer>*{max-width:39rem;margin-inline:auto}
+.essay-body p{font-size:22px;line-height:1.56;hyphens:auto;margin-bottom:1.1em}
+.essay-body .essay-subtitle-line{font-size:clamp(25px,2.6vw,34px);line-height:1.28;hyphens:manual;text-wrap:balance;margin-bottom:1.5em}
+.essay-lead::first-letter{font:400 5.1em/.74 Hermis,serif;float:left;padding:.06em .09em 0 0;color:var(--rust)}
+.essay-heading{font:400 clamp(27px,2.7vw,39px)/1.2 Bjork,serif;text-wrap:balance;margin-top:1.9em;margin-bottom:.8em}
+.essay-body>.essay-heading:first-child{margin-top:0}
+.essay-pullquote{max-width:50rem;margin-block:clamp(48px,6vw,84px)}
+.essay-pullquote p{font:400 clamp(35px,3.5vw,50px)/1.18 Bjork,serif;color:var(--rust);hyphens:manual;text-wrap:balance;margin:0}
+.essay-separator{width:54px;height:54px;margin-block:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%238c3a1f'%3E%3Ccircle cx='27' cy='27' r='18'/%3E%3Cpath d='M27 1v52M1 27h52M14.300 14.300l25.400 25.400M39.700 14.300 14.300 39.700'/%3E%3C/svg%3E") center/contain no-repeat}
+.essay-closing{margin-top:2em}
+.essay-fullbleed{position:relative;z-index:3;height:115svh;margin:0 clamp(24px,7vw,120px) 0 var(--rail);display:flex;align-items:center;padding:0 var(--pad)}
+.essay-fullbleed figcaption{font:italic 400 clamp(25px,2.7vw,40px)/1.3 var(--serif);max-width:22em;text-wrap:balance;text-shadow:0 0 22px #0d0a08,0 0 6px rgba(13,10,8,.9)}
+.essay-download{position:relative;z-index:3;margin-left:var(--rail);margin-right:clamp(24px,7vw,120px);background:var(--paper);padding:0 var(--pad) 40px}
+.essay-download-link{display:block;width:fit-content;margin-left:max(0px,(100% - 39rem)/2);background:var(--ink);color:var(--ivory);padding:12px 20px}.essay-download-link:hover{background:var(--rust)}
+.essay-footer{padding-top:0;font-size:20px}.essay-footer .essay-back-link{text-decoration:underline;text-underline-offset:.2em}
+.references-title{font:400 27px/1.2 Bjork,serif;margin:52px 0 16px}.references-list{list-style:none;padding:0}.references-list li{padding:10px 0;border-top:1px solid rgba(30,23,18,.25)}
+.essay-motifs:not(.is-active){display:none}
+.seite .paper a:focus-visible{outline-color:var(--rust)}
+@media(max-width:860px){
+ .kopf{min-height:82svh;padding:100px var(--pad) 48px}.kopf:has(.werk){min-height:0}
+ .werk{order:-1;width:min(74%,300px);margin-inline:auto}.werk--foto{width:min(58%,230px)}
+ .seite .panel{margin-right:0}.essay-fullbleed{margin-right:0;height:95svh}.essay-download{margin-right:0}
+ .projekt-body p,.projekt-list li,.essay-body p{font-size:20px}.seite main{margin-bottom:45svh}
+}
+@media(prefers-reduced-motion:reduce){.kopf .lines,.werk,.kopf-text{transform:none}}
+/* Druck, auch für „Als PDF herunterladen“ */
+@media print{
+ .welt,.staub,.rail,.mob,.skip,.lines,.kopf::before,.essay-download,.essay-back-link,.foot{display:none!important}
+ html,body,.paper,.panel{background:#fff!important;color:#000!important}body{font-size:11pt}
+ .kopf{display:block!important;min-height:0;padding:0 0 18pt}.kopf-text,.werk{transform:none}.werk{display:none}.kopf h1,.kopf h1.mittel{font-size:30pt}.essay-hero-tags{color:#000}
+ .panel,.essay-fullbleed{margin:0!important;padding:0!important}.essay-fullbleed{height:auto;margin:14pt 0!important}.essay-fullbleed figcaption{font-size:13pt;text-shadow:none}
+ .essay-body p{font-size:11.5pt;orphans:3;widows:3}.essay-pullquote p{font-size:17pt}.essay-body>*,.essay-footer>*{max-width:none}.js .rv{opacity:1!important;transform:none!important}.seite main{margin:0}
+}
