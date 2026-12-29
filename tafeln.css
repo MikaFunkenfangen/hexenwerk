@@ -39,9 +39,44 @@
 .intro.panel{margin-bottom:calc(var(--svh)*30)}
 .projekt{padding-bottom:calc(var(--svh)*80)}
 .projekt,.ausblick{scroll-margin-top:0}
-.format-text{max-width:33em;margin-bottom:max(36px,min(5vw,72px));font-size:22px;line-height:1.5}
-.format-text a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-@media(max-width:860px){.format-text{font-size:20.5px}}
 /* Gemälde darüber geht weich in den Raum über */
 .ausblick::before{content:"";position:absolute;top:0;right:0;left:0;height:calc(var(--svh)*60);z-index:-2;background:linear-gradient(#0d0a08,rgba(13,10,8,.7) 40%,transparent)}
 .ausblick .szene:first-child::before{background:linear-gradient(transparent 20%,rgba(13,10,8,.62) 60%,transparent)}
+
+/* ===== Zwischentöne: Satz und Blätter schweben frei vor der Landschaft ===== */
+#zwischentoene>.zwischen{background:none;padding-top:calc(var(--svh)*62);padding-bottom:0}
+.auftritt{position:relative;margin-bottom:calc(var(--svh)*48)}
+/* weicher Schatten, damit die große Schrift auf jedem Bild lesbar bleibt */
+.auftritt::before{content:"";position:absolute;z-index:-1;top:-22vh;bottom:-16vh;left:-14vw;right:calc(var(--pad)*-1);background:radial-gradient(closest-side,rgba(13,10,8,.86),rgba(13,10,8,.6) 55%,transparent)}
+.stimmen{font:400 max(38px,min(calc(var(--tw)*.098),124px))/1.02 Hermis,serif;letter-spacing:-.01em}
+.stimmen span{display:block}.stimmen span:nth-child(2){margin-left:.9em;transition-delay:.14s}.stimmen span:nth-child(3){margin-left:1.8em;transition-delay:.28s}
+.auftritt .bogen{--hub:70px;margin:max(34px,min(4.4vw,64px)) 0 0 auto}.auftritt .bogen p{font-size:max(20.5px,min(1.7vw,24px));line-height:1.5}.auftritt .bogen a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.blaetter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(20px,min(2.2vw,36px));align-items:start;margin-bottom:calc(var(--svh)*34)}
+.blaettchen{--hub:120px;--dreh:-1.4deg;position:relative;padding:0 max(20px,min(1.9vw,32px)) 34px;background:var(--paper);color:#1e1712;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:translate3d(0,calc((.5 - var(--t,.5))*var(--hub)),0) rotate(calc((.5 - var(--t,.5))*2*var(--dreh)))}
+.blaettchen:nth-child(2){--hub:210px;--dreh:1.6deg;margin-top:76px}.blaettchen:nth-child(3){--hub:300px;--dreh:2.4deg;margin-top:22px}
+.blaettchen::after{content:"";position:absolute;top:10px;right:10px;bottom:10px;left:10px;border:1px solid rgba(140,58,31,.4);pointer-events:none}
+.blaettchen>*{position:relative;z-index:1}
+.blaettchen figure{width:84%;margin:0 auto 22px;padding-top:0;transform:translateY(-46px);margin-bottom:-20px}
+.blaettchen img{display:block;width:100%;height:auto;border-radius:50%;border:1px solid var(--gold);padding:7px;background:var(--ink)}
+.blaettchen figcaption{margin-top:12px;font-size:15px;line-height:1.3;font-style:italic;opacity:.75}
+.blatt-art{font-style:italic;color:var(--rust);font-size:21px}
+.blaettchen h3{font:400 max(23px,min(1.9vw,30px))/1.24 Bjork,serif;text-wrap:balance;margin:8px 0 14px;overflow-wrap:break-word}
+.blaettchen p{font-size:19px;line-height:1.45}.blaettchen .blatt-art{font-size:21px}.blaettchen .blatt-datum{margin-top:16px;font-size:17px}
+@media(max-width:1180px){
+ .blaetter{grid-template-columns:minmax(0,1fr);gap:calc(var(--svh)*9)}
+ .blaettchen,.blaettchen:nth-child(n){--hub:50px;margin-top:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:34px;align-items:center;text-align:left;padding:38px 40px}
+ .blaettchen figure{width:100%;margin:0;transform:none}.blaettchen figcaption{text-align:center}
+}
+@media(max-width:600px){
+ .auftritt{margin-bottom:calc(var(--svh)*42)}.stimmen{font-size:min(12vw,56px)}.stimmen span:nth-child(2){margin-left:.35em}.stimmen span:nth-child(3){margin-left:.7em}
+ .blaetter{gap:112px;margin-bottom:calc(var(--svh)*24)}
+ .blaettchen,.blaettchen:nth-child(n){display:block;text-align:center;padding:0 28px 36px}
+ .blaettchen figure{width:74%;margin:0 auto -30px;transform:translateY(-56px)}
+}
+@media(prefers-reduced-motion:reduce){.auftritt{margin-bottom:calc(var(--svh)*20)}}
+@media print{.blaettchen,.auftritt .bogen{background:#fff;box-shadow:none;transform:none}.stimmen{color:#000}}
+/* Archiv: Wechsel zwischen beiden Verzeichnissen */
+.wahl{display:flex;flex-wrap:wrap;gap:6px 34px;margin-bottom:26px;font:400 max(24px,min(2.5vw,36px))/1.3 Hermis,serif}
+.wahl a{padding:6px 0;text-decoration:none;opacity:.66;border-bottom:1px solid transparent}.wahl a:hover{opacity:1}.wahl a[aria-current]{opacity:1;border-color:var(--gold)}
+.arch .zeile--rund img{border-radius:50%;border:1px solid var(--gold);padding:5px}
+@media(max-width:480px){.archiv .leiste .brand{display:none}}
