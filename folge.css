@@ -28,35 +28,44 @@
 @media(max-width:860px){.z1{font-size:calc(var(--g)*19)}.z2{font-size:calc(var(--g)*7.8);margin-left:calc(var(--g)*5)}.z3{font-size:calc(var(--g)*19.4);margin-left:0}.z4{font-size:calc(var(--g)*5.9);margin-left:calc(var(--g)*3)}}
 @media(max-width:960px) and (max-height:500px) and (orientation:landscape){.schau{--g:min(calc(var(--tw)*.01),calc(var(--svh)*1.15))}}
 @media print{.glanz{background:none!important}}
-/* Schluss der Startseite: bewusst hell. Drei verschlungene Reife (Borromäische Ringe), beim Scrollen finden sie zusammen */
-.schluss{--auf:max(0,calc(.52 - var(--t,.52)));position:relative;overflow:hidden;margin:calc(var(--svh)*60) 0 0 var(--rail);min-height:calc(var(--svh)*100);padding:max(70px,calc(var(--svh)*11)) max(34px,5vw) max(60px,calc(var(--svh)*9)) max(34px,4.4vw);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:max(26px,3vw);align-items:center;background:#c3d2ea;color:#15110e;border-top-right-radius:min(46vw,calc(var(--svh)*78));border-bottom-left-radius:min(30vw,calc(var(--svh)*34))}
-.schluss h2{font-weight:400}.schluss h2 span{overflow-wrap:break-word}
-.schluss .s1,.schluss .s2{display:block}
-.s1{font:400 max(38px,min(calc(var(--tw)*.069),calc(var(--svh)*13),132px))/1.02 Hermis,serif;letter-spacing:-.01em}
-.s2{font:400 max(29px,min(calc(var(--tw)*.05),calc(var(--svh)*8.4),94px))/1.1 Bjork,serif;color:#8c3a1f;margin-top:.5em}
-.reife{display:block;width:100%;max-height:calc(var(--svh)*80);overflow:visible}
-.reif{transform-box:view-box;transform-origin:50% 54%}
-.reif circle,.reif path{fill:none}.reif .fuge{stroke:#c3d2ea;stroke-width:90}.reif .band{stroke-width:68}
-.knoten{opacity:calc(1 - var(--auf)*28)}
-.reif text{font:400 45px Hermis,serif;text-anchor:middle;fill:#f3ecdd}
-.reif-a .band{stroke:#8c3a1f}.reif-b .band{stroke:#1f3566}.reif-c .band{stroke:#d9a441}.reif-c text{fill:#15110e}
-@media(prefers-reduced-motion:no-preference){
- .reif-a{transform:translate(0,calc(var(--auf)*-900px)) rotate(calc(var(--auf)*-150deg))}
- .reif-b{transform:translate(calc(var(--auf)*900px),calc(var(--auf)*420px)) rotate(calc(var(--auf)*170deg))}
- .reif-c{transform:translate(calc(var(--auf)*-900px),calc(var(--auf)*420px)) rotate(calc(var(--auf)*-190deg))}}
-@media(max-width:860px){.schluss{margin-left:0;grid-template-columns:minmax(0,1fr);padding:84px var(--pad) 54px;gap:44px;border-top-right-radius:44vw}
- .s1{font-size:max(36px,min(11.6vw,86px))}.s2{font-size:max(26px,min(8vw,60px))}.reife{max-width:620px;margin:0 auto}}
-@media(max-width:860px) and (prefers-reduced-motion:no-preference){.reif-a{transform:translate(calc(var(--auf)*1100px),0) rotate(calc(var(--auf)*150deg))}.reif-b{transform:translate(calc(var(--auf)*300px),calc(var(--auf)*900px)) rotate(calc(var(--auf)*-170deg))}}
-@media(max-width:960px) and (max-height:500px) and (orientation:landscape){.schluss{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:34px var(--pad) 30px;gap:24px;border-top-right-radius:78vh}.s1{font-size:34px}.s2{font-size:25px}}
+/* Schluss der Startseite: Vor der Kuppel schraubt sich eine Blockflöte aus drei Teilen zusammen. Die Bühne blendet ein und aus, darum keine Kanten */
+.einklang{position:relative;height:calc(var(--svh)*340)}
+.ek-buehne{--e:1;position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
+.ek-innen{position:absolute;top:0;left:0;width:100%;height:100%;opacity:var(--i,1)}
+.js .ek-buehne{--e:0;--i:0}html:not(.js) .ek-buehne{background:#0d0a08}.ek-buehne.fern{visibility:hidden}
+.ek-licht,.ek-schatten,.ek-floete{position:absolute;top:0;left:0;width:100%;height:100%}
+.ek-licht{opacity:var(--e)}.ek-schatten{background:linear-gradient(90deg,rgba(13,8,5,.62),rgba(13,8,5,.34) 26%,transparent 46%)}
+.ek-floete{cursor:grab;touch-action:pan-y}.ek-floete:active{cursor:grabbing}
+.ek-teile{position:absolute;top:0;left:0;list-style:none;margin:0;padding:0;pointer-events:none}
+.ek-teile li{position:absolute;top:0;left:0;white-space:nowrap;font:italic 400 max(20px,min(1.5vw,34px))/1 var(--serif);color:var(--ivory);text-shadow:0 0 16px #0d0a08,0 0 8px #0d0a08,0 0 3px #0d0a08;will-change:transform}
+html:not(.js) .ek-teile{display:none}
+.ek-buehne h2{position:absolute;left:calc(var(--rail) + 12px);top:calc(var(--svh)*13);width:min(46vw,7.2em);font:400 max(40px,min(calc(var(--tw)*.066),calc(var(--svh)*12),150px))/1.02 Hermis,serif;letter-spacing:-.01em;text-shadow:0 0 26px rgba(13,10,8,.8);pointer-events:none}
+.ek-ton{position:absolute;left:calc(var(--rail) + 12px);bottom:calc(var(--svh)*8);display:flex;flex-direction:column;align-items:flex-start;gap:max(12px,calc(var(--svh)*1.6))}
+.folge .ek-ton p{font:400 max(27px,min(calc(var(--tw)*.026),calc(var(--svh)*5),58px))/1.15 var(--serif);text-shadow:0 0 14px #0d0a08}
+.js .ek-ton{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1),visibility 0s .6s}.js .eins .ek-ton{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ek-spiel{display:inline-flex;align-items:center;gap:13px;min-height:48px;padding:0;border:0;background:none;color:var(--ivory);font:italic 400 max(19px,min(1.25vw,28px))/1.1 var(--serif);cursor:pointer;text-shadow:0 0 10px #0d0a08;-webkit-tap-highlight-color:transparent}
+html:not(.js) .ek-spiel{display:none}
+.ek-spiel svg{width:max(46px,min(2.7vw,64px));flex:none;fill:none;stroke:var(--ivory);stroke-width:1;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ek-spiel circle{stroke-opacity:.55}.ek-spiel circle:first-child{fill:rgba(13,10,8,.45)}.ek-spiel .lauf-ring{stroke:#f0d59a;stroke-opacity:1;stroke-width:2;stroke-dasharray:var(--z,0) 1;opacity:0}
+.ek-spiel .los{fill:var(--ivory);stroke:none}.ek-spiel .halt{stroke-width:2.4;opacity:0}.ek-spiel.an .los{opacity:0}.ek-spiel.an .halt,.ek-spiel.an .lauf-ring{opacity:1}
+@media(hover:hover){.ek-spiel:hover svg{transform:scale(1.08)}}
+.ek-spiel:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+@media(max-width:860px){.einklang{height:calc(var(--svh)*300)}.ek-teile li{font-size:max(20px,3.1vw)}
+ .ek-schatten{background:linear-gradient(180deg,rgba(13,8,5,.7),rgba(13,8,5,.3) 20%,transparent 30%),linear-gradient(0deg,rgba(13,8,5,.85) 8%,rgba(13,8,5,.45) 17%,transparent 28%)}
+ .ek-buehne h2{left:var(--pad);right:var(--pad);top:max(70px,calc(var(--svh)*9));width:auto;font-size:max(32px,min(10.4vw,calc(var(--svh)*6.6),84px));text-wrap:balance}
+ .ek-ton{left:var(--pad);right:var(--pad);bottom:calc(var(--svh)*5);gap:4px}.folge .ek-ton p{font-size:max(24px,min(6.6vw,44px))}}
+@media(min-width:600px) and (max-width:860px){.ek-buehne h2{font-size:min(7.2vw,calc(var(--svh)*6.6))}}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){.ek-buehne h2{top:44px;left:var(--pad);right:auto;width:8em;font-size:34px}.ek-ton{left:var(--pad);right:auto;bottom:14px;flex-direction:row;align-items:center;gap:24px}.folge .ek-ton p{font-size:22px}.ek-teile li{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.einklang{height:calc(var(--svh)*100)}.js .ek-buehne{--e:1;--i:1}}
 /* Ausklang: der letzte Absatz groß vor der Kuppel, dazwischen bleibt der Blick auf die Architektur frei */
-.ausklang{position:relative;padding:calc(var(--svh)*85) 0 calc(var(--svh)*24)}
+.ausklang{position:relative;margin-top:calc(var(--svh)*-50);padding:calc(var(--svh)*85) 0 calc(var(--svh)*24)}
 .ausklang p{position:relative;padding:calc(var(--svh)*20) max(34px,7vw) calc(var(--svh)*20) calc(var(--rail) + 12px)}
 .folge .ausklang p+p{margin-top:calc(var(--svh)*62)}
 .ausklang .licht{display:block;text-shadow:0 0 22px rgba(13,10,8,.75);text-wrap:balance}
 .k1{font:400 max(40px,min(calc(var(--tw)*.098),calc(var(--svh)*19),190px))/1.02 Hermis,serif;letter-spacing:-.01em}
 .k2{font:400 max(29px,min(calc(var(--tw)*.047),calc(var(--svh)*8),86px))/1.18 var(--serif)}
 @media(max-width:860px){.ausklang p{padding-left:var(--pad);padding-right:var(--pad)}.k1{font-size:max(38px,min(12.4vw,calc(var(--svh)*17),100px))}.k2{font-size:max(27px,min(7.7vw,calc(var(--svh)*8.6),58px))}}
-@media print{.reife{display:none}.ausklang,.ausklang p{padding:8pt 0}.schluss{background:none;margin:0;min-height:0}}
+@media print{.ausklang,.ausklang p{padding:8pt 0}.einklang,.ek-buehne{height:auto;position:static;background:none;opacity:1}.ek-innen{position:static}.ek-innen>:not(h2){display:none}.ek-buehne h2{position:static}}
 /* Initiale */
 .initial::first-letter{font:400 4.6em/.74 Hermis,serif;float:left;padding:.07em .09em 0 0;color:var(--rust)}
 /* Papierbogen, schwebt leicht versetzt */

@@ -230,6 +230,8 @@ Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt eine ru
 | `raum.js` | Kamerafahrt durch die Kuppel |
 | `seite.js` | Bewegung auf Über, Artikeln und Rechtsseiten |
 | `folge.js` | leuchtende Sätze und schwebende Bögen |
+| `floete.js` | Blockflöte als 3D-Modell, dasselbe wie auf der Musikseite |
+| `einklang.js` | Startseite: Flöte aus drei Teilen vor der Kuppel, dazu das Lied |
 | `tafeln.js` | Titelgeschichten, Archive, Rücksprung aus dem Archiv |
 | `staub.js` | Goldstaub |
 | `menue.js` | Menü mit allen Einträgen |
@@ -237,6 +239,8 @@ Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt eine ru
 **Die Kuppel.** `raum.js` zerlegt ein einziges Foto in Pfeiler, Wand, Gewölbe und Kuppel. Für jede Fläche wird die Bewegung einer Kamera berechnet, die Grafikkarte zeichnet sie. Hinter den vorderen Flächen liegt `blick-hinten`, damit keine Löcher entstehen. Umrisse und Kameraweg stehen oben in der Datei und gelten nur für dieses Foto.
 
 **Das Titelbild.** Es besteht aus Hintergrund, Rauch und Hexe (`kreis-…`). Auf breiten Bildschirmen setzt `kreis-saum` die Landschaft nach links fort. Dieser Teil ist aus Stücken des Gemäldes zusammengesetzt und stammt so nicht von Waterhouse.
+
+**Die Flöte.** Drei Teile stehen für die drei Formate und schrauben sich beim Scrollen zusammen. Danach lässt sich ein Ausschnitt aus „Agony of the Flower“ abspielen (`assets/ton/`, 2:03 bis 2:35). Die Grifflöcher glühen nach der gemessenen Lautstärke, die Zahlenreihe steht als `PEGEL` in `einklang.js`. Bei einem anderen Ausschnitt muss sie neu gemessen werden. Ohne Grafikbeschleunigung zeigt die Seite `ansichten` aus `assets/images/floete/`. Zum Ausprobieren `?ansichten` an die Adresse hängen. Dahinter fährt die Kamera weiter durch die Kuppel (`raum.js`), `einklang.js` legt nur Dunkelheit und Licht darüber.
 
 **Sparstufen.** Stufe 0 zeigt alles. Stufe 1 lässt teure Beigaben weg, Stufe 2 ist für Rechner ohne Grafikbeschleunigung. Die Seite wählt selbst und speichert dabei nichts.
 
