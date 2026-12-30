@@ -28,7 +28,10 @@ const nacht=S=>{const w=L.width,H=L.height,x=S.cx/b*w,y=(S.cy/h-.08)*H,d=Math.hy
  v=l.createRadialGradient(x,y,0,x,y,d*.42);v.addColorStop(0,`rgba(255,190,110,${a(.09*q+.16*pegel)})`);v.addColorStop(1,'rgba(255,170,90,0)');l.fillStyle=v;l.fillRect(0,0,w,H)};
 const T=new Audio;T.preload='none';T.src='assets/ton/agony-of-the-flower.m4a';let will=false,blende=0;
 const zeig=()=>{K.classList.toggle('an',will);K.setAttribute('aria-pressed',will);K.setAttribute('aria-label',will?'Agony of the Flower anhalten':'Agony of the Flower abspielen')};
-const halt=()=>{if(!will)return;will=false;zeig();clearInterval(blende);blende=setInterval(()=>{if(T.volume>.06)T.volume-=.05;else{clearInterval(blende);T.pause();T.volume=1}},25)};
+// Auf iPhone und iPad lässt sich die Lautstärke nicht von der Seite ändern: Bleibt sie stehen, hält das Lied sofort an
+const halt=()=>{if(!will)return;will=false;zeig();clearInterval(blende);const aus=()=>{clearInterval(blende);T.pause();T.volume=1},leiser=()=>{const v=T.volume;if(v<=.06)return aus();T.volume=v-.05;if(T.volume>v-.01)aus()};blende=setInterval(leiser,25);leiser()};
+// Hält das Gerät das Lied selbst an (Anruf, Kopfhörer), zeigt der Knopf es an
+T.addEventListener('pause',()=>{if(will&&!T.ended){will=false;clearInterval(blende);zeig()}});
 K.addEventListener('click',()=>{if(will)return halt();clearInterval(blende);T.volume=1;will=true;zeig();const r=T.play();if(r)r.catch(()=>{will=false;zeig()});wecke()});
 T.addEventListener('ended',()=>{will=false;T.currentTime=0;zeig()});D.addEventListener('visibilitychange',()=>{if(D.hidden)halt()});addEventListener('pagehide',()=>T.pause());
 const klang=dt=>{const t=T.currentTime*10,i=Math.floor(t),z=will&&!T.paused?mix(+PEGEL[i]||0,+PEGEL[i+1]||0,t-i)/9:0;pegel+=(z-pegel)*(1-Math.exp(-dt/90));if(pegel<.004)pegel=0;
@@ -46,7 +49,7 @@ const bild=t=>{const dt=Math.min(60,t-alt||16);alt=t;uhr+=dt;p=still?1:p+(ziel-p
  const lebt=da&&!still;if(da&&(p!==ziel||zieh||vr||roll||pegel||will||lebt||neu)){neu=false;blatt&&p===ziel&&!zieh&&!vr?setTimeout(()=>requestAnimationFrame(bild),45):requestAnimationFrame(bild)}else an=false};
 const wecke=()=>{const y=scrollY-o,ende=A.offsetHeight-h;da=y>-h*.05&&y<ende+2||still&&Math.abs(y)<h;
  // erst wird es in der Kuppel dunkel, dann zeigt sich die Szene; am Ende umgekehrt
- const aus=(y-ende+h*.48)/(h*.47);e=still?1:sanft(y/(h*.2))*(1-sanft((aus-.5)/.5));const innen=still?1:sanft((y-h*.13)/(h*.24))*(1-sanft(aus/.55));B.style.setProperty('--e',e.toFixed(3));B.style.setProperty('--i',innen.toFixed(3));B.classList.toggle('fern',!still&&e<.003);if(innen<.35)halt();
+ const aus=(y-ende+h*.48)/(h*.47);e=still?1:sanft(y/(h*.2))*(1-sanft((aus-.5)/.5));const innen=still?1:sanft((y-h*.13)/(h*.24))*(1-sanft(aus/.55));B.style.setProperty('--e',e.toFixed(3));B.style.setProperty('--i',innen.toFixed(3));B.classList.toggle('fern',!still&&e<.003);B.classList.toggle('blass',innen<.35);if(innen<.35)halt();
  ziel=still?1:klemm((y-h*.16)/Math.max(1,ende-h*.96));if(!da)p=ziel;if(da&&!an){an=true;alt=performance.now();requestAnimationFrame(bild)}};
 const greifbar=C=>{C.addEventListener('pointerdown',v=>{zieh=[v.clientY,v.clientX,v.timeStamp];C.setPointerCapture(v.pointerId);wecke()});C.addEventListener('pointermove',v=>{if(!zieh)return;const k=((b<h*.8?0:v.clientY-zieh[0])+(b<h*.8?v.clientX-zieh[1]:0))*.012,dt=Math.max(8,v.timeStamp-zieh[2]);roll+=k;vr=k/dt;zieh=[v.clientY,v.clientX,v.timeStamp];wecke()});for(const n of['pointerup','pointercancel'])C.addEventListener(n,()=>{zieh=null;wecke()});};greifbar(C);
 addEventListener('scroll',wecke,{passive:true});

@@ -51,7 +51,7 @@
 .einklang{position:relative;height:calc(var(--svh)*340)}
 .ek-buehne{--e:1;position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
 .ek-innen{position:absolute;top:0;left:0;width:100%;height:100%;opacity:var(--i,1)}
-.js .ek-buehne{--e:0;--i:0}html:not(.js) .ek-buehne{background:#0d0a08}.ek-buehne.fern{visibility:hidden}
+.js .ek-buehne{--e:0;--i:0}html:not(.js) .ek-buehne{background:#0d0a08}.ek-buehne.fern{visibility:hidden}.blass .ek-spiel{pointer-events:none}
 .ek-licht,.ek-schatten,.ek-floete{position:absolute;top:0;left:0;width:100%;height:100%}
 .ek-licht{opacity:var(--e)}.ek-schatten{background:linear-gradient(90deg,rgba(13,8,5,.62),rgba(13,8,5,.34) 26%,transparent 46%)}
 .ek-floete{cursor:grab;touch-action:pan-y}.ek-floete:active{cursor:grabbing}
@@ -77,10 +77,10 @@ html:not(.js) .ek-spiel{display:none}
 @media(max-width:960px) and (max-height:500px) and (orientation:landscape){.ek-buehne h2{top:44px;left:var(--pad);right:auto;width:8em;font-size:34px}.ek-ton{left:var(--pad);right:auto;bottom:14px;flex-direction:row;align-items:center;gap:24px}.folge .ek-ton p{font-size:22px}.ek-teile li{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.einklang{height:calc(var(--svh)*100)}.js .ek-buehne{--e:1;--i:1}}
 /* Ausklang: der letzte Absatz groß vor der Kuppel, dazwischen bleibt der Blick auf die Architektur frei */
-.ausklang{position:relative;margin-top:calc(var(--svh)*-50);padding:calc(var(--svh)*85) 0 calc(var(--svh)*24)}
+.ausklang{position:relative;pointer-events:none;margin-top:calc(var(--svh)*-50);padding:calc(var(--svh)*85) 0 calc(var(--svh)*24)}
 .ausklang p{position:relative;padding:calc(var(--svh)*20) max(34px,7vw) calc(var(--svh)*20) calc(var(--rail) + 12px)}
 .folge .ausklang p+p{margin-top:calc(var(--svh)*62)}
-.ausklang .licht{display:block;text-shadow:0 0 22px rgba(13,10,8,.75);text-wrap:balance}
+.ausklang .licht{pointer-events:auto;display:block;text-shadow:0 0 22px rgba(13,10,8,.75);text-wrap:balance}
 .k1{font:400 max(40px,min(calc(var(--tw)*.098),calc(var(--svh)*19),190px))/1.02 Hermis,serif;letter-spacing:-.01em}
 .k2{font:400 max(29px,min(calc(var(--tw)*.047),calc(var(--svh)*8),86px))/1.18 var(--serif)}
 @media(max-width:860px){.ausklang p{padding-left:var(--pad);padding-right:var(--pad)}.k1{font-size:max(38px,min(12.4vw,calc(var(--svh)*17),100px))}.k2{font-size:max(27px,min(7.7vw,calc(var(--svh)*8.6),58px))}}
