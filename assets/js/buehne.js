@@ -1,8 +1,9 @@
 document.documentElement.classList.add('js');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fein=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // Titel in Buchstaben teilen; Vorlesegeräte bekommen das ganze Wort
-document.querySelectorAll('.mega').forEach(m=>{const w=m.textContent;m.textContent='';if(!m.closest('.ghost'))m.setAttribute('aria-label',w);
- [...w].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');m.append(s)})});
+// jeder Buchstabe bekommt seinen Ton zwischen den beiden Farben des Gemäldes (--c1, --c2 in folge.css)
+document.querySelectorAll('.mega').forEach(m=>{const w=m.textContent,st=getComputedStyle(m),z=n=>(st.getPropertyValue(n).match(/[0-9a-f]{2}/gi)||[]).map(x=>parseInt(x,16)),A=z('--c1'),B=z('--c2');m.style.setProperty('--n',w.length-1);m.textContent='';if(!m.closest('.ghost'))m.setAttribute('aria-label',w);
+ [...w].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);if(A.length===3&&B.length===3)s.style.setProperty('--c','rgb('+A.map((v,k)=>Math.round(v+(B[k]-v)*i/Math.max(1,w.length-1)))+')');s.setAttribute('aria-hidden','true');m.append(s)})});
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>seen.observe(e));
 const chaps=[...document.querySelectorAll('.chap')],links=[...document.querySelectorAll('.toc a')],karten=[...document.querySelectorAll('.essay-card-image')];

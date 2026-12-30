@@ -124,6 +124,7 @@ Viele Größen wachsen stufenlos mit dem Bildschirm. „46–124“ heißt: mind
 - Eine Textzeile ist rund 28 bis 32 Schriftgrößen breit.
 - Schlagworte, Dachzeilen und Bildunterschriften sind kursiv.
 - Fließtext wird am Zeilenende getrennt, Überschriften werden ausgewogen umbrochen.
+- Große Überschriften nehmen zwei Farben aus dem Gemälde daneben an und leuchten leise. Die Töne stehen je Abschnitt als `--c1` und `--c2` in `folge.css` („Große Überschriften nehmen Farben …“), der Schein als `--s1` und `--s2`. Auf schwachen Geräten entfällt der Schein, bei reduzierter Bewegung steht das Licht still.
 
 ## 4. Abstände und Raster
 

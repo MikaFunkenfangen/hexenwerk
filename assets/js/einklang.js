@@ -3,14 +3,14 @@
 // „Agony of the Flower“ (2:03 bis 2:35) abspielen: Grifflöcher und Licht folgen der wirklichen Lautstärke.
 // Ohne Grafikbeschleunigung läuft dieselbe Bewegung mit vorgerechneten Ansichten der Flöte.
 (()=>{const D=document,q=s=>D.querySelector(s),A=q('.einklang');if(!A)return;
-const B=q('.ek-buehne'),L=q('.ek-licht'),l=L.getContext('2d'),N=[...D.querySelectorAll('.ek-teile li')],K=q('.ek-spiel'),Z=q('.lauf-ring'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,F=FLOETE,PI=Math.PI,
+const B=q('.ek-buehne'),UE=q('#ek-titel'),L=q('.ek-licht'),l=L.getContext('2d'),N=[...D.querySelectorAll('.ek-teile li')],K=q('.ek-spiel'),Z=q('.lauf-ring'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,F=FLOETE,PI=Math.PI,
  klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sanft=x=>{x=klemm(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,
  // Lautstärke des Liedes, zehnmal je Sekunde gemessen
  PEGEL='01223221278555468666556667776665565444555554466667787787754567754444565544344333453343466575555555565455545554545555686767545776767655579765555665544555546554333333366677669868676777676554545344332321254567757789667556565567865766666654454445665676988988888877655676645556444554333356544445553398754434443332111121100000',
  MITTE=[114,354,546],LAENGE=[228,279,127],
  // Anfang je Teil: Ort im Bild (Anteil von Breite und Höhe, unten am Rand), Tiefe in mm, Neigung, Schwenk, Drehung um die eigene Achse
  FREI=[[.40,.95,90,.95,-.75,-5.4],[.63,1.10,-60,-.7,.62,4.2],[.83,.90,170,1.25,.7,-6.6]],FREI_HOCH=[[.24,.84,70,.8,-.6,-5.4],[.60,.98,-60,-.75,.6,4.2],[.84,.58,110,1.1,.7,-6.6]];
-let C=q('.ek-floete'),b=0,h=0,dp=1,o=0,male=null,blatt=null,g2=null,p=0,ziel=0,e=0,roll=0,vr=0,zieh=null,an=false,alt=0,skala=1,langsam=0,ruhig=0,da=false,uhr=0,pegel=0,glut=new Float32Array(8),neu=true;
+let ul='',C=q('.ek-floete'),b=0,h=0,dp=1,o=0,male=null,blatt=null,g2=null,p=0,ziel=0,e=0,roll=0,vr=0,zieh=null,an=false,alt=0,skala=1,langsam=0,ruhig=0,da=false,uhr=0,pegel=0,glut=new Float32Array(8),neu=true;
 // Lage der drei Teile für Fortschritt p; V = sichtbare Höhe in mm
 const lage=()=>{const hoch=b<h*.8,quer=h<500,lang=hoch?Math.min(h*.62,b*1.42):Math.min(b*.76,h*1.5),V=610*h/lang,dist=V/(2*Math.tan(.21)),mm=V/h,tilt=hoch?-1.0:.27,
  cx=(hoch?.52:quer?.6:.57)*b,cy=(hoch?.51:quer?.5:.53)*h,T=F.mal(F.schieb((cx-b/2)*mm,(h/2-cy)*mm,-dist),F.mal(F.dz(tilt),F.dy(.12*(1-sanft((p-.7)/.3))))),ct=Math.cos(tilt),st=Math.sin(tilt),
@@ -38,7 +38,7 @@ const klang=dt=>{const t=T.currentTime*10,i=Math.floor(t),z=will&&!T.paused?mix(
 const bild=t=>{const dt=Math.min(60,t-alt||16);alt=t;uhr+=dt;p=still?1:p+(ziel-p)*(1-Math.exp(-dt/120));if(Math.abs(ziel-p)<.0004)p=ziel;
  if(!zieh&&(vr||roll)){roll+=vr*dt;vr*=Math.exp(-dt/420);if(Math.abs(vr)<2e-5)vr=0;if(!vr){const n=Math.round(roll/6.2832)*6.2832;roll+=(n-roll)*(1-Math.exp(-dt/900));if(Math.abs(n-roll)<.002)roll=0}}
  klang(dt);
- const S=lage();nacht(S);
+ const S=lage();nacht(S);const l=(Math.round(p*60)/60).toFixed(3);if(l!==ul)UE.style.setProperty('--l',ul=l);
  if(male)male(S,glut,0);else if(blatt)ansichten(S);
  const weg=1-sanft((p-.9)/.1)*.12;N.forEach((n,k)=>{const[x,y]=ort(S,k),w=n.offsetWidth,z=n.offsetHeight,r=S.teil[k].a+S.tilt,f=1-sanft((p-k*.035)/.44),dick=30/S.mm,X=S.hoch?(k===2?x-dick-14-w:x+dick+10):x-w/2,Y=S.hoch?y-z/2-(k?0:8):y+dick+Math.abs(Math.sin(r))*LAENGE[k]*.5/S.mm*f+12;n.style.transform=`translate(${klemm(X,12,b-w-12).toFixed(1)}px,${klemm(Y,0,h-z-8).toFixed(1)}px)`;n.style.opacity=weg});
  B.classList.toggle('eins',p>.86);
